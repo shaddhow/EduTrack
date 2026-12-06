@@ -10,7 +10,7 @@
 
 ## About the Project
 
-EduTrack is a Python desktop application for student data management and academic tracking. Its CustomTkinter interface brings together student and course records, grade and CGPA calculations, academic trajectory tools, advising, analytics, and PDF reporting. Application data is stored locally in SQLite.
+EduTrack is a 100% offline-first Python desktop application for BUBT student data management and academic tracking. Its PyWebView workspace (with a CustomTkinter fallback) brings together student and course records, BUBT-standard CGPA and retake calculations, 100-marks breakdown projections, on-device Qwen 2.5 3B AI advising, Random Forest trajectory prediction, routine/attendance auditing, and official-style PDF transcript generation. Application data is stored locally in SQLite (`edutrack.db`).
 
 The project is designed to make academic information easier to review and act on, while keeping core records on the local machine.
 
@@ -20,7 +20,7 @@ The project is designed to make academic information easier to review and act on
 - **Modern interface and accent themes:** A dark CustomTkinter interface with selectable color palettes. A light appearance mode is not currently enabled.
 - **Student and academic record management:** Create, read, update, and delete student and course records, with enrollment data managed through SQLite.
 - **CGPA and grading tools:** Calculate credit-weighted grades and CGPA, and explore the GPA needed to reach an academic target.
-- **AI academic advisor:** Get personalized academic guidance using Google Gemini when configured, with local coaching available as a fallback.
+- **AI academic advisor (100% Offline):** Get personalized academic guidance using the on-device Qwen 2.5 3B GGUF model (`llama.cpp`) and deterministic BUBT rules—with zero cloud dependency.
 - **Academic performance prediction:** Use academic history and trajectory inputs to estimate future performance and required GPA.
 - **PDF report generation:** Export an academic trajectory summary with student, course, grade, and CGPA information.
 - **Data backup and restore:** Export data to a JSON backup and restore it by merging or replacing imported records.
@@ -42,11 +42,11 @@ The project is designed to make academic information easier to review and act on
 | Technology | Purpose |
 | --- | --- |
 | Python 3.12 | Application language |
-| CustomTkinter | Desktop GUI |
+| PyWebView + CustomTkinter | Desktop GUI |
 | SQLite | Local data storage |
 | ReportLab | PDF report generation |
-| `google-genai` | Optional Gemini-powered advising |
-| OS environment variables | Pass the selected demo user context from sign-in to the dashboard |
+| `llama.cpp` (Qwen 2.5 3B GGUF) | 100% offline generative AI advising |
+| `scikit-learn` (Random Forest) | Offline ML trajectory prediction |
 
 SQLite is included with Python. PDF reports currently use ReportLab; PyPDF2 is not listed as a project dependency. AI advising can use its local fallback when a Gemini API key is not configured.
 

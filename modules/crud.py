@@ -12,15 +12,18 @@ from database.db_config import (
     BACKUP_FORMAT,
     BACKUP_VERSION,
     get_connection,
+    hash_password,
     read_json_backup,
     verify_password,
     write_json_backup,
 )
 from modules.grading import (
     GRADE_POINTS,
+    SPECIAL_NON_GRADED_LETTERS,
     calculate_weighted_cgpa,
     grade_point_for_enrollment,
     grade_point_for_letter,
+    is_non_graded_letter,
 )
 from modules.typography import ACCENT_THEMES, DEFAULT_ACCENT_THEME
 
@@ -537,6 +540,8 @@ class AcademicCRUD:
                 SELECT
                     COALESCE(settings.display_name, students.name, users.display_name,
                              students.student_id, ?) AS display_name,
+                    COALESCE(settings.department, students.department,
+                             'CSE') AS department,
                     COALESCE(settings.current_semester, students.current_semester,
                              'Fall 2026') AS current_semester,
                     COALESCE(settings.program_credits, students.program_credits,
@@ -574,8 +579,9 @@ class AcademicCRUD:
         program_credits: float,
         target_cgpa: float,
         current_cgpa: float | None,
-        gemini_api_key: str,
+        gemini_api_key: str = "",
         accent_theme: str | None = None,
+        department: str | None = None,
     ) -> None:
         """Persist workspace settings and update the matching student profile."""
         if accent_theme is not None and accent_theme not in ACCENT_THEMES:
@@ -584,17 +590,19 @@ class AcademicCRUD:
             not math.isfinite(current_cgpa) or not 0 <= current_cgpa <= 4
         ):
             raise ValueError("Current CGPA must be between 0 and 4.")
+        dept_value = (department or "CSE").strip() or "CSE"
         connection = get_connection()
         try:
             connection.execute(
                 """
                 INSERT INTO user_settings (
-                    user_id, display_name, current_semester, program_credits,
+                    user_id, display_name, department, current_semester, program_credits,
                     target_cgpa, current_cgpa, gemini_api_key, accent_theme
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, COALESCE(?, ?))
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, ?))
                 ON CONFLICT(user_id) DO UPDATE SET
                     display_name = excluded.display_name,
+                    department = excluded.department,
                     current_semester = excluded.current_semester,
                     program_credits = excluded.program_credits,
                     target_cgpa = excluded.target_cgpa,
@@ -605,6 +613,7 @@ class AcademicCRUD:
                 (
                     user_id,
                     display_name,
+                    dept_value,
                     current_semester,
                     program_credits,
                     target_cgpa,
@@ -618,12 +627,13 @@ class AcademicCRUD:
             connection.execute(
                 """
                 UPDATE students
-                SET name = ?, current_semester = ?, program_credits = ?,
-                    target_cgpa = ?
+                SET name = ?, department = ?, current_semester = ?,
+                    program_credits = ?, target_cgpa = ?
                 WHERE student_id = ?
                 """,
                 (
                     display_name,
+                    dept_value,
                     current_semester,
                     program_credits,
                     target_cgpa,
@@ -719,7 +729,8 @@ class AcademicCRUD:
                     c.credit_hours,
                     e.semester_no,
                     e.letter_grade,
-                    e.grade_point
+                    e.grade_point,
+                    COALESCE(e.is_retake, 0) AS is_retake
                 FROM enrollments AS e
                 JOIN courses AS c ON c.course_code = e.course_code
                 WHERE e.student_id = ?
@@ -733,9 +744,12 @@ class AcademicCRUD:
             ).fetchall()
             enrollments = [dict(row) for row in rows]
             for enrollment in enrollments:
-                official_points = grade_point_for_letter(enrollment["letter_grade"])
-                if official_points is not None:
-                    enrollment["grade_point"] = official_points
+                if is_non_graded_letter(enrollment["letter_grade"]):
+                    enrollment["grade_point"] = None
+                else:
+                    official_points = grade_point_for_letter(enrollment["letter_grade"])
+                    if official_points is not None:
+                        enrollment["grade_point"] = official_points
             return enrollments
         finally:
             connection.close()
@@ -939,10 +953,13 @@ class AcademicCRUD:
         normalized_grade = letter_grade.strip().upper() if letter_grade else None
         if normalized_grade == "":
             normalized_grade = None
-        if normalized_grade is not None and normalized_grade not in GRADE_POINTS:
-            raise ValueError("Select a valid BUBT letter grade.")
+        valid_grades = set(GRADE_POINTS) | SPECIAL_NON_GRADED_LETTERS
+        if normalized_grade is not None and normalized_grade not in valid_grades:
+            raise ValueError("Select a valid BUBT letter grade (A+..F, I, or W).")
         grade_point = (
-            GRADE_POINTS[normalized_grade] if normalized_grade is not None else None
+            GRADE_POINTS[normalized_grade]
+            if normalized_grade in GRADE_POINTS
+            else None
         )
 
         connection = get_connection()
@@ -1089,7 +1106,11 @@ class AcademicCRUD:
                     routines.time,
                     routines.course_code,
                     courses.course_title,
-                    routines.room
+                    routines.room,
+                    COALESCE(routines.intake, '') AS intake,
+                    COALESCE(routines.section, '') AS section,
+                    COALESCE(routines.building, '') AS building,
+                    COALESCE(routines.faculty_initial, '') AS faculty_initial
                 FROM routines
                 JOIN courses ON courses.course_code = routines.course_code
                 ORDER BY
@@ -1125,7 +1146,16 @@ class AcademicCRUD:
         return normalized_day, normalized_time, normalized_course, normalized_room
 
     @staticmethod
-    def add_routine(day: str, time: str, course_code: str, room: str) -> int:
+    def add_routine(
+        day: str,
+        time: str,
+        course_code: str,
+        room: str,
+        intake: str = "",
+        section: str = "",
+        building: str = "",
+        faculty_initial: str = "",
+    ) -> int:
         """Add a class to the shared weekly routine and return its identifier."""
         day, time, course_code, room = AcademicCRUD._validate_routine(
             day, time, course_code, room
@@ -1134,10 +1164,22 @@ class AcademicCRUD:
         try:
             cursor = connection.execute(
                 """
-                INSERT INTO routines (day, time, course_code, room)
-                VALUES (?, ?, ?, ?)
+                INSERT INTO routines (
+                    day, time, course_code, room,
+                    intake, section, building, faculty_initial
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """,
-                (day, time, course_code, room),
+                (
+                    day,
+                    time,
+                    course_code,
+                    room,
+                    intake.strip(),
+                    section.strip(),
+                    building.strip(),
+                    faculty_initial.strip().upper(),
+                ),
             )
             connection.commit()
             return int(cursor.lastrowid)
@@ -1149,7 +1191,15 @@ class AcademicCRUD:
 
     @staticmethod
     def update_routine(
-        routine_id: int, day: str, time: str, course_code: str, room: str
+        routine_id: int,
+        day: str,
+        time: str,
+        course_code: str,
+        room: str,
+        intake: str = "",
+        section: str = "",
+        building: str = "",
+        faculty_initial: str = "",
     ) -> bool:
         """Update an existing weekly class entry."""
         day, time, course_code, room = AcademicCRUD._validate_routine(
@@ -1160,10 +1210,21 @@ class AcademicCRUD:
             cursor = connection.execute(
                 """
                 UPDATE routines
-                SET day = ?, time = ?, course_code = ?, room = ?
+                SET day = ?, time = ?, course_code = ?, room = ?,
+                    intake = ?, section = ?, building = ?, faculty_initial = ?
                 WHERE routine_id = ?
                 """,
-                (day, time, course_code, room, routine_id),
+                (
+                    day,
+                    time,
+                    course_code,
+                    room,
+                    intake.strip(),
+                    section.strip(),
+                    building.strip(),
+                    faculty_initial.strip().upper(),
+                    routine_id,
+                ),
             )
             connection.commit()
             return cursor.rowcount == 1
@@ -1183,6 +1244,106 @@ class AcademicCRUD:
             )
             connection.commit()
             return cursor.rowcount == 1
+        except Exception:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()
+
+    @staticmethod
+    def get_course_marks(student_id: str) -> list[dict[str, Any]]:
+        """Return BUBT 30+30+40 in-semester marks breakdown for a student."""
+        connection = get_connection()
+        try:
+            rows = connection.execute(
+                """
+                SELECT
+                    cm.student_id,
+                    cm.course_code,
+                    c.course_title,
+                    cm.semester_no,
+                    cm.mid_marks,
+                    cm.continuous_marks,
+                    cm.final_marks
+                FROM course_marks AS cm
+                JOIN courses AS c ON c.course_code = cm.course_code
+                WHERE cm.student_id = ?
+                ORDER BY cm.semester_no, cm.course_code
+                """,
+                (student_id,),
+            ).fetchall()
+            return [dict(row) for row in rows]
+        finally:
+            connection.close()
+
+    @staticmethod
+    def save_course_marks(
+        student_id: str,
+        course_code: str,
+        semester_no: str,
+        mid_marks: float,
+        continuous_marks: float,
+        final_marks: float | None = None,
+    ) -> None:
+        """Upsert BUBT in-semester 30+30+40 marks for an enrolled course."""
+        if not 0 <= float(mid_marks) <= 30:
+            raise ValueError("Mid-term marks must be between 0 and 30.")
+        if not 0 <= float(continuous_marks) <= 30:
+            raise ValueError("Continuous assessment marks must be between 0 and 30.")
+        if final_marks is not None and not 0 <= float(final_marks) <= 40:
+            raise ValueError("Final exam marks must be between 0 and 40.")
+
+        connection = get_connection()
+        try:
+            connection.execute(
+                """
+                INSERT INTO course_marks (
+                    student_id, course_code, semester_no,
+                    mid_marks, continuous_marks, final_marks
+                )
+                VALUES (?, ?, ?, ?, ?, ?)
+                ON CONFLICT(student_id, course_code, semester_no) DO UPDATE SET
+                    mid_marks = excluded.mid_marks,
+                    continuous_marks = excluded.continuous_marks,
+                    final_marks = excluded.final_marks
+                """,
+                (
+                    student_id,
+                    course_code.strip().upper(),
+                    semester_no.strip(),
+                    float(mid_marks),
+                    float(continuous_marks),
+                    float(final_marks) if final_marks is not None else None,
+                ),
+            )
+            connection.commit()
+        except Exception:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()
+
+    @staticmethod
+    def change_user_password(
+        user_id: str, current_password: str, new_password: str
+    ) -> bool:
+        """Verify current password and update with a fresh PBKDF2-HMAC-SHA256 hash."""
+        if len(new_password) < 8:
+            raise ValueError("New password must be at least 8 characters long.")
+        connection = get_connection()
+        try:
+            row = connection.execute(
+                "SELECT password_hash FROM users WHERE user_id = ?",
+                (user_id,),
+            ).fetchone()
+            if row is None or not verify_password(current_password, row["password_hash"]):
+                return False
+            connection.execute(
+                "UPDATE users SET password_hash = ? WHERE user_id = ?",
+                (hash_password(new_password), user_id),
+            )
+            connection.commit()
+            return True
         except Exception:
             connection.rollback()
             raise

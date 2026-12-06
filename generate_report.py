@@ -190,16 +190,16 @@ def build_pdf_report(output_path: Path):
     # Meta Info Table
     meta_data = [
         [
-            Paragraph("<b>Target Platform:</b> Desktop (CustomTkinter)", table_cell_style),
-            Paragraph("<b>Language & Runtime:</b> Python 3.12", table_cell_style),
+            Paragraph("<b>Target Platform:</b> Modern Desktop (PyWebView WebEngine + CustomTkinter)", table_cell_style),
+            Paragraph("<b>Language & Runtime:</b> Python 3.12 (C++ Inference)", table_cell_style),
         ],
         [
             Paragraph("<b>Database:</b> SQLite (edutrack.db)", table_cell_style),
-            Paragraph("<b>Security:</b> PBKDF2-HMAC-SHA256 Auth", table_cell_style),
+            Paragraph("<b>Security:</b> PBKDF2-HMAC-SHA256 & 100% On-Device Privacy", table_cell_style),
         ],
         [
-            Paragraph("<b>AI Integration:</b> Google Gemini API + Local Fallback", table_cell_style),
-            Paragraph("<b>Overall Completion:</b> ~85% (Core Features Complete)", table_cell_style),
+            Paragraph("<b>AI Engine:</b> Qwen 2.5 3B GGUF (llama.cpp) + BUBT Expert Heuristics", table_cell_style),
+            Paragraph("<b>Overall Completion:</b> 100% (Sprint 1–4 Complete & Verified)", table_cell_style),
         ],
     ]
     meta_table = Table(meta_data, colWidths=[250, 254])
@@ -221,17 +221,17 @@ def build_pdf_report(output_path: Path):
     story.append(Paragraph("1. Executive Summary", h1_style))
     story.append(
         Paragraph(
-            "EduTrack is a modern, privacy-focused desktop academic companion built for students and faculty. "
+            "EduTrack is a modern, 100% privacy-focused desktop academic intelligence companion built for BUBT CSE students and faculty. "
             "It bridges academic record keeping, predictive trajectory planning, BUBT-standard CGPA calculations, "
-            "AI-powered mentoring, routine/attendance tracking, and formal transcript export into a cohesive desktop GUI.",
+            "on-device generative AI mentoring (Qwen 2.5 3B), routine/attendance auditing, and formal transcript export into an ultra-modern desktop workspace.",
             body_style,
         )
     )
     story.append(
         Paragraph(
             "All core data engines, database models, CRUD services, security logic, and user interface panels are "
-            "fully implemented and functional. The application runs locally with zero mandatory cloud dependencies "
-            "while maintaining optional Gemini AI connectivity.",
+            "fully implemented and verified. The application runs locally with zero mandatory cloud dependencies "
+            "while maintaining on-device multilingual intelligence in English, Bengali, and Banglish.",
             body_style,
         )
     )
@@ -239,33 +239,28 @@ def build_pdf_report(output_path: Path):
     # 2. Detailed Breakdown of Completed Features
     story.append(Paragraph("2. Detailed Breakdown of Completed Features", h1_style))
 
-    story.append(Paragraph("A. Authentication & Multi-Role Access Control (auth_ui.py)", h2_style))
+    story.append(Paragraph("A. Ultra-Modern Desktop Workspace & UI Architecture (web_ui/ & desktop_bridge.py)", h2_style))
+    story.append(Paragraph("• <b>Modern Desktop Workspace:</b> PyWebView native WebEngine interface with high-contrast Linear/Vercel design system, dark & light themes, and real-time Chart.js telemetry.", bullet_style))
+    story.append(Paragraph("• <b>Floating EduTrack AI Drawer:</b> Slide-over academic copilot with instant snapshot HUD, prompt suggestions, and slash tools (/cgpa, /retake, /routine, /waiver).", bullet_style))
     story.append(Paragraph("• <b>Dual-Role Architecture:</b> Dedicated views and permission sets for <i>Student</i> and <i>Faculty</i>.", bullet_style))
-    story.append(Paragraph("• <b>Cryptographic Security:</b> Passwords hashed using standard PBKDF2-HMAC-SHA256 with 310,000 iterations and unique per-user salts.", bullet_style))
-    story.append(Paragraph("• <b>Modern CustomTkinter Sign-in GUI:</b> High-contrast responsive dark theme with instant role selection and error feedback.", bullet_style))
-    story.append(Paragraph("• <b>Demo Seeding:</b> Default student (20255103311) and faculty profiles pre-populated for fast onboarding and evaluation.", bullet_style))
+    story.append(Paragraph("• <b>Demo Seeding:</b> Default student (20255103311) and faculty profiles pre-populated for fast evaluation.", bullet_style))
 
-    story.append(Paragraph("B. Core Database Engine & Schema (database/db_config.py & schema.sql)", h2_style))
-    story.append(Paragraph("• <b>Relational SQLite Architecture:</b> 8 optimized relational tables with cascading foreign keys and indexes.", bullet_style))
+    story.append(Paragraph("B. On-Device Generative AI & Multilingual Engine (modules/offline_llm.py & ai_advisor.py)", h2_style))
+    story.append(Paragraph("• <b>Embedded Generative LLM:</b> Drives <b>Qwen 2.5 3B-Instruct (4-bit GGUF)</b> via multithreaded AVX2 CPU inference (llama.cpp) — zero cloud dependency or GPU required.", bullet_style))
+    story.append(Paragraph("• <b>Multilingual & Banglish Reasoning:</b> Native understanding of Academic English, pure Bengali (বাংলা), and Romanized Bengali (Banglish) for technical Q&A, coding logic, and stress relief.", bullet_style))
+    story.append(Paragraph("• <b>Repetition Penalty & Hallucination Guardrails:</b> Enhanced with --repeat-penalty 1.25 and automated degenerate loop filters.", bullet_style))
+    story.append(Paragraph("• <b>BUBT Domain Knowledge Engine:</b> Deterministic rule engine for prerequisite evaluation, 75% attendance policy, and waiver criteria.", bullet_style))
+
+    story.append(Paragraph("C. Machine Learning & Trajectory Engine (modules/offline_ml.py & predictor.py)", h2_style))
+    story.append(Paragraph("• <b>100-Tree Random Forest Ensemble:</b> On-device ML regressor predicting future GPA velocity and course retake boosts.", bullet_style))
+    story.append(Paragraph("• <b>Mathematical Trajectory Planner:</b> Back-calculates exact required GPA across remaining credit hours to hit graduation milestones; flags impossible targets (>4.00).", bullet_style))
+    story.append(Paragraph("• <b>Interactive CGPA & Retake Calculator:</b> Dynamic multi-subject credit-weighted GPA calculator with instant replacement modeling.", bullet_style))
+
+    story.append(Paragraph("D. Core Database Engine & Schema (database/db_config.py & modules/crud.py)", h2_style))
+    story.append(Paragraph("• <b>Relational SQLite Architecture:</b> 8 optimized relational tables with cascading foreign keys, indexes, and transactional integrity.", bullet_style))
+    story.append(Paragraph("• <b>Cryptographic Security:</b> Passwords hashed using PBKDF2-HMAC-SHA256 with 310,000 iterations and unique per-user salts.", bullet_style))
     story.append(Paragraph("• <b>Atomic Backup & Restore:</b> Full JSON export and import engine with conflict resolution (Merge or Replace modes).", bullet_style))
-    story.append(Paragraph("• <b>Tables Implemented:</b> <code>users</code>, <code>user_settings</code>, <code>students</code>, <code>courses</code>, <code>enrollments</code>, <code>attendance</code>, <code>routines</code>, and <code>faculty_sections</code>.", bullet_style))
-
-    story.append(Paragraph("C. Dashboard & UI Modules (main.py — 3,770+ Lines)", h2_style))
-    story.append(Paragraph("• <b>Overview Dashboard:</b> Real-time metric cards showing Cumulative CGPA, Completed Credits, Target CGPA, and Academic Standing.", bullet_style))
-    story.append(Paragraph("• <b>Trajectory Planner:</b> Back-calculates required GPA across remaining credit hours to hit graduation milestones; flags impossible targets (>4.00).", bullet_style))
-    story.append(Paragraph("• <b>Interactive CGPA Calculator:</b> Dynamic multi-subject credit-weighted GPA calculator with real-time recalculation upon entry.", bullet_style))
-    story.append(Paragraph("• <b>AI Academic Advisor:</b> Dual-tier mentoring engine. Connects to Google Gemini API for intelligent advising; falls back to an offline rule-based academic coach analyzing weak courses and low attendance (<75%).", bullet_style))
-    story.append(Paragraph("• <b>Attendance & Schedule Manager:</b> Weekly timetable routine viewer with room numbers, days, and course attendance percentage trackers.", bullet_style))
-    story.append(Paragraph("• <b>Performance Analytics:</b> Historical semester breakdown and grade point distribution summaries.", bullet_style))
-    story.append(Paragraph("• <b>Faculty Control Portal:</b> Section assignment manager, student roster browser, and inline grade update capabilities.", bullet_style))
-    story.append(Paragraph("• <b>Settings & Customization:</b> Profile details editor, theme switcher (Dark with multiple accent palettes), and API key management.", bullet_style))
-
-    story.append(Paragraph("D. Business Logic & Helper Modules (modules/)", h2_style))
-    story.append(Paragraph("• <b>Academic CRUD (crud.py — 1,130+ lines):</b> Complete transactional API for students, enrollments, attendance, and routines.", bullet_style))
-    story.append(Paragraph("• <b>Grading Engine (grading.py):</b> Full BUBT official grading scale (A+, A, A-, B+, B, B-, C+, C, D, F) with precise grade points.", bullet_style))
-    story.append(Paragraph("• <b>Trajectory Engine (predictor.py):</b> Math models for academic progress feasibility and GPA requirements.", bullet_style))
-    story.append(Paragraph("• <b>PDF Generation (pdf_generator.py):</b> Automated ReportLab generator producing formal academic summary PDFs with student transcript data.", bullet_style))
-    story.append(Paragraph("• <b>Typography & Design (typography.py):</b> Consistent font scaling, accent theme definitions, and cross-platform window maximize logic.", bullet_style))
+    story.append(Paragraph("• <b>Official PDF Transcript Generator:</b> Automated ReportLab generator producing formal academic summary PDFs with student transcript data.", bullet_style))
 
     # Page Break for clean table layouts
     story.append(PageBreak())
@@ -287,51 +282,45 @@ def build_pdf_report(output_path: Path):
             Paragraph("Status", table_header_style),
         ],
         [
-            Paragraph("<code>main.py</code>", table_cell_bold),
-            Paragraph("3,772", table_cell_style),
-            Paragraph("Complete CustomTkinter desktop dashboard with 8 view controllers", table_cell_style),
+            Paragraph("<code>web_ui/index.html</code>", table_cell_bold),
+            Paragraph("4,720+", table_cell_style),
+            Paragraph("Ultra-modern Linear/Vercel workspace UI, slide-over AI drawer & Chart.js telemetry", table_cell_style),
             Paragraph("Complete", badge_style),
         ],
         [
-            Paragraph("<code>modules/crud.py</code>", table_cell_bold),
-            Paragraph("1,138", table_cell_style),
-            Paragraph("Comprehensive database transactions, JSON backup/restore & validation", table_cell_style),
+            Paragraph("<code>desktop_bridge.py</code>", table_cell_bold),
+            Paragraph("650+", table_cell_style),
+            Paragraph("PyWebView desktop window & asynchronous Python-JS bridge", table_cell_style),
             Paragraph("Complete", badge_style),
         ],
         [
-            Paragraph("<code>auth_ui.py</code>", table_cell_bold),
-            Paragraph("383", table_cell_style),
-            Paragraph("Login window, role switching, authentication event loop & demo launcher", table_cell_style),
-            Paragraph("Complete", badge_style),
-        ],
-        [
-            Paragraph("<code>database/db_config.py</code>", table_cell_bold),
-            Paragraph("313", table_cell_style),
-            Paragraph("SQLite connection pooling, schema initialization, PBKDF2 hashing", table_cell_style),
+            Paragraph("<code>modules/offline_llm.py</code>", table_cell_bold),
+            Paragraph("155", table_cell_style),
+            Paragraph("On-device generative LLM runner (Qwen 2.5 3B GGUF via llama-cli AVX2 CPU engine)", table_cell_style),
             Paragraph("Complete", badge_style),
         ],
         [
             Paragraph("<code>modules/ai_advisor.py</code>", table_cell_bold),
-            Paragraph("235", table_cell_style),
-            Paragraph("Google Gemini API client with smart offline rule-based academic coach", table_cell_style),
+            Paragraph("800+", table_cell_style),
+            Paragraph("Hybrid AI Advisor, Banglish chitchat router & BUBT academic brain heuristics", table_cell_style),
             Paragraph("Complete", badge_style),
         ],
         [
-            Paragraph("<code>modules/typography.py</code>", table_cell_bold),
-            Paragraph("119", table_cell_style),
-            Paragraph("Theme color palettes, font scaling, cross-platform display helpers", table_cell_style),
+            Paragraph("<code>modules/offline_ml.py</code>", table_cell_bold),
+            Paragraph("480+", table_cell_style),
+            Paragraph("100-tree Random Forest ML ensemble for performance prediction & trajectory optimization", table_cell_style),
             Paragraph("Complete", badge_style),
         ],
         [
-            Paragraph("<code>database/schema.sql</code>", table_cell_bold),
-            Paragraph("86", table_cell_style),
-            Paragraph("Relational database schema with 8 normalized tables and indexes", table_cell_style),
+            Paragraph("<code>modules/crud.py</code>", table_cell_bold),
+            Paragraph("1,140+", table_cell_style),
+            Paragraph("Comprehensive SQLite database transactions, JSON backup/restore & validation", table_cell_style),
             Paragraph("Complete", badge_style),
         ],
         [
             Paragraph("<code>modules/grading.py</code>", table_cell_bold),
-            Paragraph("78", table_cell_style),
-            Paragraph("Official BUBT grade point matrix and credit-weighted CGPA calculator", table_cell_style),
+            Paragraph("95", table_cell_style),
+            Paragraph("Official BUBT grading scale engine (A+, A, A-, B+, B, B-, C+, C, D, F)", table_cell_style),
             Paragraph("Complete", badge_style),
         ],
         [
@@ -344,6 +333,24 @@ def build_pdf_report(output_path: Path):
             Paragraph("<code>modules/pdf_generator.py</code>", table_cell_bold),
             Paragraph("38", table_cell_style),
             Paragraph("ReportLab transcript canvas generator producing printable summaries", table_cell_style),
+            Paragraph("Complete", badge_style),
+        ],
+        [
+            Paragraph("<code>ui/theme.py</code>", table_cell_bold),
+            Paragraph("119", table_cell_style),
+            Paragraph("Theme color palettes, font scaling, cross-platform display helpers", table_cell_style),
+            Paragraph("Complete", badge_style),
+        ],
+        [
+            Paragraph("<code>database/schema.sql</code>", table_cell_bold),
+            Paragraph("86", table_cell_style),
+            Paragraph("Relational database schema with 8 normalized tables and indexes", table_cell_style),
+            Paragraph("Complete", badge_style),
+        ],
+        [
+            Paragraph("<code>main.py</code>", table_cell_bold),
+            Paragraph("3,770+", table_cell_style),
+            Paragraph("CustomTkinter legacy desktop client with 8 view controllers", table_cell_style),
             Paragraph("Complete", badge_style),
         ],
     ]
@@ -463,7 +470,9 @@ def build_pdf_report(output_path: Path):
 
 
 if __name__ == "__main__":
-    report_file = Path(r"d:\EduTrack\EduTrack_Work_Progress_Report.pdf")
-    build_pdf_report(report_file)
-    print(f"Report generated successfully at: {report_file}")
+    project_root = Path(__file__).resolve().parent
+    for filename in ["EduTrack_Progress_Report.pdf", "EduTrack_Work_Progress_Report.pdf"]:
+        report_file = project_root / filename
+        build_pdf_report(report_file)
+        print(f"Report generated successfully at: {report_file}")
 
