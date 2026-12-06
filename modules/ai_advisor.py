@@ -1,4 +1,4 @@
-"""Academic coaching backed by Gemini, local Ollama LLMs, and an advanced offline expert inference engine."""
+"""Academic coaching backed by local on-device Llama 3.2, local Ollama LLMs, and an advanced offline expert inference engine."""
 
 from __future__ import annotations
 
@@ -49,22 +49,11 @@ def build_student_academic_profile(
 
 
 class AIAdvisorEngine:
-    """Generate personalized coaching, with Gemini cloud, local Ollama, and offline expert reasoning."""
+    """Generate personalized coaching with local on-device Llama 3.2, local Ollama, and offline expert reasoning."""
 
     def __init__(self, api_key: str | None = None) -> None:
         self.client: Any | None = None
-        self.cloud_error: str | None = (
-            "Using personalized local coaching; no Gemini API key is configured."
-            if not api_key or not api_key.strip()
-            else None
-        )
-        if api_key and api_key.strip():
-            try:
-                from google import genai
-
-                self.client = genai.Client(api_key=api_key.strip())
-            except Exception as exc:
-                self.cloud_error = f"Gemini could not be initialized ({type(exc).__name__})."
+        self.cloud_error: str | None = "Using 100% offline local academic coaching."
 
     def get_academic_advice(
         self,
@@ -89,35 +78,12 @@ class AIAdvisorEngine:
         if any(w in q_trim for w in (
             "kmn aso", "kmn acho", "kemon aso", "kemon acho", "kmn", "ki obostha", "ki khobor",
             "valo aso", "bhalo aso", "hi", "hello", "hey", "salam", "assalamu", "how are you",
+            "golpo", "adda", "kotha bol", "mon kharap", "mon bhalo na", "bhalo lagena", "valo lagena",
             "improve my cgpa", "raise my cgpa", "target cgpa", "reach my target"
         )):
             return self._local_advice(profile, user_query, language=language)
 
-        # 1. Try Gemini Cloud if configured
-        if self.client is not None:
-            try:
-                from google.genai import types
-
-                response = self.client.models.generate_content(
-                    model="gemini-2.5-flash",
-                    contents=user_query,
-                    config=types.GenerateContentConfig(
-                        system_instruction=self._build_prompt(
-                            profile, conversation, language=language
-                        )
-                    ),
-                )
-                answer = getattr(response, "text", None)
-                if answer and answer.strip():
-                    return answer.strip()
-                self.cloud_error = "Gemini returned an empty response."
-            except Exception as exc:
-                self.cloud_error = (
-                    f"Gemini request failed ({type(exc).__name__}); "
-                    "using personalized local coaching."
-                )
-
-        # 2. Try In-App Embedded Generative LLM (Llama 3.2 1B in models/ folder - 100% Offline)
+        # 1. Try In-App Embedded Generative LLM (Llama 3.2 1B in models/ folder - 100% Offline)
         try:
             from modules.offline_llm import EmbeddedOfflineLLM
             embedded = EmbeddedOfflineLLM.get_instance()
@@ -134,16 +100,21 @@ class AIAdvisorEngine:
                     threads=8
                 )
                 if gen_text and len(gen_text.strip()) > 8:
-                    return gen_text.strip()
+                    # Sanity check: ensure the model did not emit a degenerate repeating loop
+                    lines = [l.strip() for l in gen_text.splitlines() if l.strip()]
+                    if len(lines) >= 4 and len(set(lines)) / len(lines) < 0.6:
+                        pass
+                    else:
+                        return gen_text.strip()
         except Exception:
             pass
 
-        # 3. Try Local Ollama LLM if available on localhost:11434 (100% offline)
+        # 2. Try Local Ollama LLM if available on localhost:11434 (100% offline)
         ollama_response = self._try_query_ollama(profile, user_query, conversation, language=language)
         if ollama_response:
             return ollama_response
 
-        # 4. Fallback to Deep Academic Inference Engine (offline rule-based reasoning)
+        # 3. Fallback to Deep Academic Inference Engine (offline rule-based reasoning)
         return self._local_advice(profile, user_query, language=language)
 
     @classmethod
@@ -323,6 +294,18 @@ class AIAdvisorEngine:
                 f"You're very welcome, {name}! \n\n"
                 "Maintain your structured study habits, focus on core engineering subjects, and ensure high lecture attendance. "
                 "EduTrackAi is always running 100% offline whenever you need strategic degree guidance!"
+            )
+
+        # --- 2.5 CASUAL CHITCHAT, STORY & RELAXATION ---
+        if any(w in q_lower for w in ("golpo", "adda", "kotha bol", "story", "chitchat", "গল্প", "আড্ডা", "কথা বল")):
+            if is_bn:
+                return (
+                    f"আরে নিশ্চয়ই, {name}! সারাক্ষণ শুধু পড়াশোনা আর কোডিংয়ের প্রেসার থাকলে মাথা জ্যাম হয়ে যাওয়া খুব স্বাভাবিক। একটু গল্প বা আড্ডা দেওয়া তো খুবই দরকার!\n\n"
+                    "বলুন, কী নিয়ে গল্প করবেন? ক্যাম্পাস লাইফ, বন্ধুদের কোনো মজার ঘটনা, সিএসই ল্যাব টেস্টের প্যারা, নাকি অন্য কোনো বিষয়? আমি শুনছি!"
+                )
+            return (
+                f"Of course, {name}! Stepping away from intense engineering problems and taking a breather is essential for mental clarity.\n\n"
+                "What's on your mind? Campus life, tech stories, gaming, or just unwinding? I'm listening!"
             )
 
         # --- 3. GRATITUDE ---

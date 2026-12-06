@@ -14,7 +14,7 @@ import threading
 from pathlib import Path
 from typing import Any
 
-from modules.grading import grade_point_for_letter
+from modules.grading import grade_point_for_letter, is_non_graded_letter
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATABASE_PATH = PROJECT_ROOT / "edutrack.db"
@@ -226,6 +226,8 @@ def initialize_database(database_path: str | Path | None = None) -> Path:
             connection.executescript(schema)
             _migrate_student_profile(connection)
             _migrate_user_settings(connection)
+            _migrate_enrollments(connection)
+            _migrate_routines(connection)
             _seed_demo_data(connection)
             connection.executemany(
                 """
@@ -251,13 +253,13 @@ def _normalize_grade_points(connection: sqlite3.Connection) -> None:
     rows = connection.execute(
         "SELECT enrollment_id, letter_grade FROM enrollments"
     ).fetchall()
-    normalized = [
-        (grade_point, row["enrollment_id"])
-        for row in rows
-        if (
-            grade_point := grade_point_for_letter(row["letter_grade"])
-        ) is not None
-    ]
+    normalized = []
+    for row in rows:
+        letter = row["letter_grade"]
+        if is_non_graded_letter(letter):
+            normalized.append((None, row["enrollment_id"]))
+        elif (grade_point := grade_point_for_letter(letter)) is not None:
+            normalized.append((grade_point, row["enrollment_id"]))
     connection.executemany(
         "UPDATE enrollments SET grade_point = ? WHERE enrollment_id = ?",
         normalized,
@@ -271,6 +273,11 @@ def _migrate_student_profile(connection: sqlite3.Connection) -> None:
         for row in connection.execute("PRAGMA table_info(students)").fetchall()
     }
     migrations = (
+        (
+            "department",
+            "ALTER TABLE students ADD COLUMN department "
+            "TEXT NOT NULL DEFAULT 'CSE'",
+        ),
         (
             "current_semester",
             "ALTER TABLE students ADD COLUMN current_semester "
@@ -298,6 +305,11 @@ def _migrate_user_settings(connection: sqlite3.Connection) -> None:
         row["name"]
         for row in connection.execute("PRAGMA table_info(user_settings)").fetchall()
     }
+    if "department" not in existing_columns:
+        connection.execute(
+            "ALTER TABLE user_settings ADD COLUMN department "
+            "TEXT NOT NULL DEFAULT 'CSE'"
+        )
     if "accent_theme" not in existing_columns:
         connection.execute(
             "ALTER TABLE user_settings ADD COLUMN accent_theme "
@@ -308,6 +320,39 @@ def _migrate_user_settings(connection: sqlite3.Connection) -> None:
             "ALTER TABLE user_settings ADD COLUMN current_cgpa "
             "REAL CHECK (current_cgpa BETWEEN 0 AND 4)"
         )
+
+
+def _migrate_enrollments(connection: sqlite3.Connection) -> None:
+    """Add retake tracking column to existing enrollments tables."""
+    existing_columns = {
+        row["name"]
+        for row in connection.execute("PRAGMA table_info(enrollments)").fetchall()
+    }
+    if "is_retake" not in existing_columns:
+        connection.execute(
+            "ALTER TABLE enrollments ADD COLUMN is_retake "
+            "INTEGER NOT NULL DEFAULT 0 CHECK (is_retake IN (0, 1))"
+        )
+
+
+def _migrate_routines(connection: sqlite3.Connection) -> None:
+    """Add BUBT campus/section/faculty metadata columns to routines."""
+    existing_columns = {
+        row["name"]
+        for row in connection.execute("PRAGMA table_info(routines)").fetchall()
+    }
+    migrations = (
+        ("intake", "ALTER TABLE routines ADD COLUMN intake TEXT NOT NULL DEFAULT ''"),
+        ("section", "ALTER TABLE routines ADD COLUMN section TEXT NOT NULL DEFAULT ''"),
+        ("building", "ALTER TABLE routines ADD COLUMN building TEXT NOT NULL DEFAULT ''"),
+        (
+            "faculty_initial",
+            "ALTER TABLE routines ADD COLUMN faculty_initial TEXT NOT NULL DEFAULT ''",
+        ),
+    )
+    for column, statement in migrations:
+        if column not in existing_columns:
+            connection.execute(statement)
 
 
 def get_connection() -> sqlite3.Connection:

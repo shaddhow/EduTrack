@@ -5,10 +5,13 @@ Built with ReportLab Platypus for pixel-perfect, multi-page university transcrip
 
 from __future__ import annotations
 
+import hashlib
 import math
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+from modules.grading import GRADE_POINTS, calculate_weighted_cgpa
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
@@ -197,32 +200,23 @@ class AcademicPDFReport:
         elements: list[Any] = []
 
         # --- UNIVERSITY HEADER ---
+        dept_name = str(student_info.get("department") or "CSE").strip()
+        intake_val = str(student_info.get("intake") or "-").strip()
+        section_val = str(student_info.get("section") or "-").strip()
         elements.append(Paragraph("BANGLADESH UNIVERSITY OF BUSINESS AND TECHNOLOGY (BUBT)", style_title))
-        elements.append(Paragraph("Department of Computer Science & Engineering", style_dept))
-        elements.append(Paragraph("EduTrack Smart Academic Trajectory & Official Performance Record", style_subtitle))
+        elements.append(Paragraph(f"Department of {dept_name} — Official Grading Standard", style_dept))
+        elements.append(Paragraph("EduTrack Smart Academic Trajectory & Student Academic Record (Unofficial Copy)", style_subtitle))
         elements.append(HRFlowable(width="100%", thickness=1.5, color=c_accent, spaceBefore=0, spaceAfter=14))
 
         # --- STUDENT METADATA & ACADEMIC STANDING CARDS ---
         sid = str(student_info.get("student_id") or "N/A")
-        sname = str(student_info.get("name") or "CSE Student")
+        sname = str(student_info.get("name") or f"{dept_name} Student")
         sem = str(student_info.get("semester") or student_info.get("current_semester") or "Current Term")
-        standing_label, standing_color = cls.get_academic_standing(current_cgpa)
 
-        # Calculate totals if not passed
-        total_credits = 0.0
-        total_gp = 0.0
-        for r in enrollments:
-            try:
-                cr = float(r.get("credit_hours", 0))
-                gp = r.get("grade_point")
-                if cr > 0 and gp is not None and math.isfinite(float(gp)):
-                    total_credits += cr
-                    total_gp += cr * float(gp)
-            except (ValueError, TypeError):
-                continue
-
-        actual_cgpa = (total_gp / total_credits) if total_credits > 0 else current_cgpa
-        comp_credits = completed_credits if completed_credits is not None else total_credits
+        calc_cgpa, calc_credits = calculate_weighted_cgpa(enrollments)
+        actual_cgpa = calc_cgpa if calc_cgpa is not None else current_cgpa
+        comp_credits = completed_credits if completed_credits is not None else calc_credits
+        standing_label, standing_color = cls.get_academic_standing(actual_cgpa)
         cgpa_str = f"{actual_cgpa:.2f}" if actual_cgpa is not None else "N/A"
         date_str = datetime.now().strftime("%d %B, %Y")
 
@@ -240,16 +234,16 @@ class AcademicPDFReport:
                 Paragraph(f"{comp_credits:g} of {program_credits:g} Cr.", style_meta_val),
             ],
             [
-                Paragraph("SEMESTER / SESSION", style_meta_label),
-                Paragraph(sem, style_meta_val),
+                Paragraph("INTAKE / SECTION", style_meta_label),
+                Paragraph(f"Intake {intake_val} · Sec {section_val}", style_meta_val),
                 Paragraph("ACADEMIC STANDING", style_meta_label),
                 Paragraph(f"<b>{standing_label}</b>", ParagraphStyle("Standing", parent=style_meta_val, textColor=colors.HexColor(standing_color))),
             ],
             [
-                Paragraph("DATE GENERATED", style_meta_label),
-                Paragraph(date_str, style_meta_val),
+                Paragraph("SEMESTER / DATE", style_meta_label),
+                Paragraph(f"{sem} ({date_str})", style_meta_val),
                 Paragraph("DEGREE PROGRAM", style_meta_label),
-                Paragraph("B.Sc. in CSE (142 Credits)", style_meta_val),
+                Paragraph(f"{dept_name} ({program_credits:g} Credits)", style_meta_val),
             ],
         ]
 
@@ -297,6 +291,8 @@ class AcademicPDFReport:
             c_cred = f"{float(row.get('credit_hours', 0)):g}" if row.get("credit_hours") else "-"
             c_sem = str(row.get("semester_no", "-"))
             c_grade = str(row.get("letter_grade", "-")).strip() or "-"
+            if row.get("is_retake"):
+                c_grade = f"{c_grade} (R)"
             c_gp = f"{float(row['grade_point']):.2f}" if row.get("grade_point") is not None else "-"
 
             table_rows.append([
@@ -340,11 +336,31 @@ class AcademicPDFReport:
         elements.append(course_table)
         elements.append(Spacer(1, 20))
 
-        # --- SIGNATURE & VERIFICATION SECTION (KeepTogether so it never breaks alone) ---
+        # --- OFFICIAL BUBT GRADING SCALE LEGEND & VERIFICATION HASH ---
+        scale_text = " | ".join(f"{k}: {v:.2f}" for k, v in GRADE_POINTS.items()) + " | I: Incomplete | W: Withdrawn | (R): Retake"
+        elements.append(
+            Paragraph(
+                f"<b>BUBT Grading Scale:</b> {scale_text}",
+                ParagraphStyle("Scale", parent=styles["Normal"], fontSize=7.5, leading=10, textColor=c_muted),
+            )
+        )
+        elements.append(Spacer(1, 10))
+
+        payload_digest = hashlib.sha256(
+            f"{sid}|{cgpa_str}|{comp_credits}|{len(sorted_enrollments)}".encode("utf-8")
+        ).hexdigest()[:16].upper()
+
         sig_data = [
             [
-                Paragraph("<b>System Authentication Note:</b><br/>This document is an electronically generated academic trajectory & transcript summary verified by EduTrack Core Engine.", ParagraphStyle("Note", parent=styles["Normal"], fontSize=8, leading=11, textColor=c_muted)),
-                Paragraph("<br/><br/>___________________________________<br/><b>Academic Advisor / Dept. Controller</b><br/>Department of CSE, BUBT", ParagraphStyle("Sig", parent=styles["Normal"], fontSize=8.5, leading=12, alignment=2, textColor=c_primary)),
+                Paragraph(
+                    f"<b>Offline Verification Hash:</b> <code>{payload_digest}</code><br/>"
+                    "This document is a locally generated Student Academic Record (Unofficial Copy) from EduTrack.",
+                    ParagraphStyle("Note", parent=styles["Normal"], fontSize=8, leading=11, textColor=c_muted),
+                ),
+                Paragraph(
+                    f"<br/><br/>___________________________________<br/><b>Academic Advisor / Dept. Controller</b><br/>Department of {dept_name}, BUBT",
+                    ParagraphStyle("Sig", parent=styles["Normal"], fontSize=8.5, leading=12, alignment=2, textColor=c_primary),
+                ),
             ]
         ]
         sig_table = Table(sig_data, colWidths=[310, 194])
@@ -360,3 +376,52 @@ class AcademicPDFReport:
         # Build document
         doc.build(elements, canvasmaker=NumberedCanvas)
         return str(output_path)
+
+    @classmethod
+    def generate_clearance_pdf_for_student(
+        cls,
+        student_id: str,
+        output_path: str | Path | None = None,
+    ) -> Path:
+        """Generate an offline BUBT 75% Attendance & Merit Waiver Clearance Audit PDF."""
+        from modules.crud import AcademicCRUD
+
+        profile = AcademicCRUD.get_student_profile(student_id) or {"student_id": student_id, "name": student_id}
+        enrollments = AcademicCRUD.get_student_enrollments(student_id)
+        attendance = AcademicCRUD.get_attendance(student_id)
+        cgpa, credits = calculate_weighted_cgpa(enrollments)
+
+        target = Path(output_path) if output_path else Path.cwd() / f"BUBT_Clearance_Audit_{student_id}.pdf"
+        target.parent.mkdir(parents=True, exist_ok=True)
+
+        doc = SimpleDocTemplate(str(target), pagesize=letter, leftMargin=54, rightMargin=54, topMargin=54, bottomMargin=54)
+        styles = getSampleStyleSheet()
+        story: list[Any] = [
+            Paragraph("<b>BANGLADESH UNIVERSITY OF BUSINESS AND TECHNOLOGY (BUBT)</b>", styles["Title"]),
+            Paragraph(f"Exam & Waiver Clearance Audit — Student ID: {student_id}", styles["Heading2"]),
+            Paragraph(f"Student: {profile.get('name', student_id)} | Dept: {profile.get('department', 'CSE')} | CGPA: {f'{cgpa:.2f}' if cgpa is not None else 'N/A'} | Credits: {credits:g}", styles["Normal"]),
+            Spacer(1, 12),
+        ]
+
+        rows = [["Course Code", "Attended", "Total", "Percentage", "Exam Eligibility (75%)"]]
+        for rec in attendance:
+            tot = int(rec.get("total_classes") or 0)
+            att = int(rec.get("attended_classes") or 0)
+            pct = (att / tot * 100.0) if tot > 0 else 0.0
+            status = "CLEARED" if pct >= 75.0 else "SHORTAGE (<75%)"
+            rows.append([str(rec.get("course_code", "-")), str(att), str(tot), f"{pct:.1f}%", status])
+
+        if len(rows) == 1:
+            rows.append(["-", "0", "0", "0.0%", "No attendance records"])
+
+        tbl = Table(rows, colWidths=[100, 70, 70, 90, 174])
+        tbl.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e293b")),
+            ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+            ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#cbd5e1")),
+            ("TOPPADDING", (0, 0), (-1, -1), 5),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+        ]))
+        story.append(tbl)
+        doc.build(story, canvasmaker=NumberedCanvas)
+        return target

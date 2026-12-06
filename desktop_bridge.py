@@ -13,7 +13,9 @@ from database.db_config import DEMO_PASSWORD
 from modules.ai_advisor import AIAdvisorEngine, build_student_academic_profile
 from modules.crud import AcademicCRUD
 from modules.grading import (
+    BUBT_DEPARTMENTS,
     GRADE_POINTS,
+    calculate_required_final_marks,
     calculate_weighted_cgpa,
     grade_point_for_letter,
 )
@@ -415,14 +417,24 @@ class DesktopBridgeAPI:
         """Generate official PDF transcript with ReportLab Platypus and open it."""
         sid = student_id or (self._current_user["user_id"] if self._current_user else "20255103311")
         try:
-            pdf_path = AcademicPDFReport.generate_transcript_pdf(sid)
-            # Launch in native Windows viewer
+            profile = AcademicCRUD.get_student_profile(sid) or {"student_id": sid, "name": sid}
+            enrollments = AcademicCRUD.get_student_enrollments(sid)
+            cgpa, credits = calculate_weighted_cgpa(enrollments)
+            out_path = Path.cwd() / f"BUBT_Transcript_{sid}.pdf"
+            AcademicPDFReport.generate_transcript_pdf(
+                out_path,
+                profile,
+                enrollments,
+                current_cgpa=cgpa,
+                completed_credits=credits,
+                program_credits=float(profile.get("program_credits") or 142.0),
+            )
             if sys.platform == "win32":
-                os.startfile(str(pdf_path))
+                os.startfile(str(out_path))
             return {
                 "success": True,
-                "file_path": str(pdf_path),
-                "message": f"Official transcript generated successfully: {pdf_path.name}",
+                "file_path": str(out_path),
+                "message": f"Official transcript generated successfully: {out_path.name}",
             }
         except Exception as exc:
             return {"success": False, "error": str(exc)}
@@ -431,25 +443,28 @@ class DesktopBridgeAPI:
     # Settings Management
     # -------------------------------------------------------------------------
     def save_settings(self, settings_payload: dict[str, Any]) -> dict[str, Any]:
-        """Save student or faculty preferences."""
+        """Save student or faculty preferences (100% offline)."""
         uid = settings_payload.get("user_id") or (self._current_user["user_id"] if self._current_user else "20255103311")
         try:
-            target_cgpa = float(settings_payload.get("target_cgpa", 3.85))
-            display_name = str(settings_payload.get("display_name", "")).strip()
-            gemini_key = str(settings_payload.get("gemini_api_key", "")).strip()
+            existing = AcademicCRUD.get_user_settings(uid)
+            target_cgpa = float(settings_payload.get("target_cgpa", existing.get("target_cgpa", 3.85)))
+            display_name = str(settings_payload.get("display_name") or existing.get("display_name") or uid).strip()
+            department = str(settings_payload.get("department") or existing.get("department") or "CSE").strip()
+            default_credits = BUBT_DEPARTMENTS.get(department, 142.0)
+            program_credits = float(settings_payload.get("program_credits", existing.get("program_credits", default_credits)))
+            current_cgpa_raw = settings_payload.get("current_cgpa", existing.get("current_cgpa"))
+            current_cgpa = float(current_cgpa_raw) if current_cgpa_raw is not None else None
 
             AcademicCRUD.save_user_settings(
                 user_id=uid,
-                current_semester=settings_payload.get("current_semester", "Fall 2026"),
-                program_credits=float(settings_payload.get("program_credits", 142.0)),
+                display_name=display_name,
+                current_semester=str(settings_payload.get("current_semester", existing.get("current_semester", "Fall 2026"))),
+                program_credits=program_credits,
                 target_cgpa=target_cgpa,
-                current_cgpa=float(settings_payload.get("current_cgpa", 3.22)),
-                gemini_api_key=gemini_key or None,
-                display_name=display_name or None,
+                current_cgpa=current_cgpa,
+                gemini_api_key="",
+                department=department,
             )
-
-            # Re-init advisor engine with new key
-            self._advisor_engine = AIAdvisorEngine(api_key=gemini_key or None)
 
             return {"success": True, "message": "Settings saved successfully."}
         except Exception as exc:
@@ -461,15 +476,116 @@ class DesktopBridgeAPI:
         display_name: str = "",
         target_cgpa: float = 3.85,
         gemini_api_key: str = "",
+        department: str = "",
     ) -> dict[str, Any]:
         """Convenience alias for save_settings supporting positional or named arguments."""
         uid = user_id or (self._current_user["user_id"] if self._current_user else "20255103311")
-        return self.save_settings({
+        payload: dict[str, Any] = {
             "user_id": uid,
             "display_name": display_name,
             "target_cgpa": target_cgpa,
-            "gemini_api_key": gemini_api_key,
-        })
+        }
+        if department:
+            payload["department"] = department
+        return self.save_settings(payload)
+
+    # -------------------------------------------------------------------------
+    # BUBT Offline Academic Extensions (Marks, Routine, NX Import, Security)
+    # -------------------------------------------------------------------------
+    def get_bubt_departments(self) -> dict[str, float]:
+        """Return official BUBT departments and their total program credits."""
+        return dict(BUBT_DEPARTMENTS)
+
+    def get_course_marks(self, student_id: str | None = None) -> list[dict[str, Any]]:
+        """Return saved BUBT 30+30+40 marks breakdown for a student."""
+        sid = student_id or (self._current_user["user_id"] if self._current_user else "20255103311")
+        return AcademicCRUD.get_course_marks(sid)
+
+    def save_course_marks(
+        self,
+        course_code: str,
+        semester_no: str,
+        mid_marks: float,
+        continuous_marks: float,
+        final_marks: float | None = None,
+        student_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Persist 30+30+40 marks and return grade projection."""
+        sid = student_id or (self._current_user["user_id"] if self._current_user else "20255103311")
+        try:
+            AcademicCRUD.save_course_marks(
+                sid, course_code, semester_no, float(mid_marks), float(continuous_marks),
+                float(final_marks) if final_marks is not None else None,
+            )
+            projection = calculate_required_final_marks(float(mid_marks), float(continuous_marks), "A+")
+            return {"success": True, "projection_a_plus": projection}
+        except Exception as exc:
+            return {"success": False, "error": str(exc)}
+
+    def project_final_marks(
+        self, mid_marks: float, continuous_marks: float, target_letter: str = "A+"
+    ) -> dict[str, Any]:
+        """Project required Final exam score (out of 40) for a target BUBT grade."""
+        try:
+            return {"success": True, **calculate_required_final_marks(float(mid_marks), float(continuous_marks), target_letter)}
+        except Exception as exc:
+            return {"success": False, "error": str(exc)}
+
+    def add_routine_entry(
+        self,
+        day: str,
+        time: str,
+        course_code: str,
+        room: str,
+        intake: str = "",
+        section: str = "",
+        building: str = "",
+        faculty_initial: str = "",
+    ) -> dict[str, Any]:
+        """Add a class slot with BUBT campus/section/faculty metadata."""
+        try:
+            routine_id = AcademicCRUD.add_routine(
+                day, time, course_code, room, intake, section, building, faculty_initial
+            )
+            return {"success": True, "routine_id": routine_id, "routines": AcademicCRUD.get_routines()}
+        except Exception as exc:
+            return {"success": False, "error": str(exc)}
+
+    def import_bubt_nx_text(self, raw_text: str, student_id: str | None = None) -> dict[str, Any]:
+        """Offline import of copy-pasted BUBT NX course/grade rows or CSV."""
+        from modules.bubt_importer import import_bubt_nx_records
+
+        sid = student_id or (self._current_user["user_id"] if self._current_user else "20255103311")
+        try:
+            return import_bubt_nx_records(sid, raw_text)
+        except Exception as exc:
+            return {"success": False, "error": str(exc)}
+
+    def export_clearance_pdf(self, student_id: str | None = None) -> dict[str, Any]:
+        """Generate offline BUBT Exam & Waiver Clearance Audit PDF."""
+        sid = student_id or (self._current_user["user_id"] if self._current_user else "20255103311")
+        try:
+            pdf_path = AcademicPDFReport.generate_clearance_pdf_for_student(sid)
+            if sys.platform == "win32":
+                os.startfile(str(pdf_path))
+            return {
+                "success": True,
+                "file_path": str(pdf_path),
+                "message": f"Clearance audit generated: {pdf_path.name}",
+            }
+        except Exception as exc:
+            return {"success": False, "error": str(exc)}
+
+    def change_password(self, current_password: str, new_password: str) -> dict[str, Any]:
+        """Change the signed-in user's local password."""
+        uid = self._current_user["user_id"] if self._current_user else "20255103311"
+        try:
+            ok = AcademicCRUD.change_user_password(uid, current_password, new_password)
+            if not ok:
+                return {"success": False, "error": "Current password is incorrect."}
+            return {"success": True, "message": "Password updated successfully."}
+        except Exception as exc:
+            return {"success": False, "error": str(exc)}
 
     # -------------------------------------------------------------------------
     # Attendance Tracking & Clearance
