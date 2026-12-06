@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>EduTrack — Academic Intelligence &amp; Workspace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="assets/chart.umd.min.js"></script>
 <style>
 :root{
@@ -2524,14 +2521,31 @@ body.dark-mode .ai-act-btn:hover {
               <div class="res-box"><div style="font-size:11px;color:rgba(255,255,255,.7);margin-bottom:4px;">Projected Final CGPA</div><div class="res-gpa" id="proj-final-val" style="font-size:1.9rem;">3.22</div></div>
             </div>
             <div class="gc">
-              <div class="gc-h"><div class="gc-t">Grade Scale · BUBT</div></div>
-              <div class="sc-row"><span style="color:var(--ok);font-weight:700;">A+</span><span>4.00</span><span style="color:var(--muted)">90–100</span></div>
-              <div class="sc-row"><span style="color:var(--ok);font-weight:700;">A</span><span>3.75</span><span style="color:var(--muted)">85–89</span></div>
-              <div class="sc-row"><span style="color:var(--sky);font-weight:700;">A-</span><span>3.50</span><span style="color:var(--muted)">80–84</span></div>
-              <div class="sc-row"><span style="color:var(--sky);font-weight:700;">B+</span><span>3.25</span><span style="color:var(--muted)">75–79</span></div>
-              <div class="sc-row"><span style="color:var(--deep);font-weight:700;">B</span><span>3.00</span><span style="color:var(--muted)">70–74</span></div>
-              <div class="sc-row"><span style="color:var(--warn);font-weight:700;">B-</span><span>2.75</span><span style="color:var(--muted)">65–69</span></div>
-              <div class="sc-row"><span style="color:var(--err);font-weight:700;">F</span><span>0.00</span><span style="color:var(--muted)">&lt;40</span></div>
+              <div class="gc-h"><div class="gc-t">Grade Scale · BUBT Official</div></div>
+              <div class="sc-row"><span style="color:var(--ok);font-weight:700;">A+</span><span>4.00</span><span style="color:var(--muted)">80–100</span></div>
+              <div class="sc-row"><span style="color:var(--ok);font-weight:700;">A</span><span>3.75</span><span style="color:var(--muted)">75–79</span></div>
+              <div class="sc-row"><span style="color:var(--sky);font-weight:700;">A-</span><span>3.50</span><span style="color:var(--muted)">70–74</span></div>
+              <div class="sc-row"><span style="color:var(--sky);font-weight:700;">B+</span><span>3.25</span><span style="color:var(--muted)">65–69</span></div>
+              <div class="sc-row"><span style="color:var(--deep);font-weight:700;">B</span><span>3.00</span><span style="color:var(--muted)">60–64</span></div>
+              <div class="sc-row"><span style="color:var(--warn);font-weight:700;">B- / C+ / C / D</span><span>2.75–2.00</span><span style="color:var(--muted)">40–59</span></div>
+              <div class="sc-row"><span style="color:var(--err);font-weight:700;">F · I · W</span><span>0.00 / N/A</span><span style="color:var(--muted)">&lt;40 / Non-graded</span></div>
+            </div>
+            <div class="gc" style="margin-top:14px;">
+              <div class="gc-h"><div class="gc-t">In-Semester Marks Target (30+30+40)</div></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 80px;gap:8px;margin-bottom:8px;">
+                <input class="inp-s2" id="mk-mid" type="number" min="0" max="30" step="0.5" placeholder="Mid /30" value="24">
+                <input class="inp-s2" id="mk-cont" type="number" min="0" max="30" step="0.5" placeholder="Quiz+Att /30" value="25">
+                <select class="inp-s2" id="mk-target">
+                  <option value="A+">A+</option><option value="A">A</option><option value="A-">A-</option><option value="B+">B+</option><option value="B">B</option>
+                </select>
+              </div>
+              <button class="btn-calc" style="margin-top:4px;" onclick="projectFinalMarksUI()">Calculate Required Final (/40)</button>
+              <div id="mk-res" style="margin-top:8px;font-size:12px;color:var(--deep);font-weight:600;"></div>
+            </div>
+            <div class="gc" style="margin-top:14px;">
+              <div class="gc-h"><div class="gc-t">Offline BUBT NX Quick Import</div></div>
+              <textarea id="nx-import-box" class="inp-s2" rows="3" style="width:100%;font-size:11.5px;resize:vertical;" placeholder="Paste BUBT NX rows or CSV, e.g.&#10;CSE 101, Structured Programming, 3.0, Fall 2025, A+"></textarea>
+              <button class="btn-calc" style="margin-top:8px;" onclick="importBubtNxUI()">Import Courses &amp; Grades Offline</button>
             </div>
           </div>
         </div>
@@ -2603,6 +2617,7 @@ body.dark-mode .ai-act-btn:hover {
             <div id="att-overall-card" style="margin-top:14px;padding:12px 14px;background:rgba(14,165,233,.08);backdrop-filter:blur(8px);border:1px solid rgba(14,165,233,.18);border-radius:12px;font-size:12.5px;color:var(--mid);">
               Overall Attendance: <strong id="att-overall-val" style="color:var(--deep)">87.5%</strong> — <span id="att-overall-msg">Satisfies 75% examination clearance policy.</span>
             </div>
+            <button class="btn-calc" style="margin-top:12px;" onclick="exportClearancePdf()">Export BUBT Clearance Audit PDF</button>
           </div>
         </div>
       </div>
@@ -2624,13 +2639,33 @@ body.dark-mode .ai-act-btn:hover {
             <div class="set-tab-panel" id="set-tab-profile">
               <div class="set-r"><div><div class="set-nm">Student ID</div><div class="set-dc">Institutional identifier (Permanent)</div></div><input class="inp-s2" id="set-id" value="20255103311" readonly></div>
               <div class="set-r"><div><div class="set-nm">Display Name</div><div class="set-dc">How your name appears in EduTrack workspace</div></div><input class="inp-s2" id="set-name" value="Mahabub Shaddhow"></div>
-              <div class="set-r"><div><div class="set-nm">Department</div><div class="set-dc">Academic program affiliation</div></div><span style="font-weight:700;color:var(--deep);">BUBT CSE</span></div>
+              <div class="set-r"><div><div class="set-nm">BUBT Department</div><div class="set-dc">Academic program &amp; credit curriculum</div></div>
+                <select class="inp-s2" id="set-dept" onchange="onDeptChange(this.value)">
+                  <option value="CSE">BUBT CSE (142 Cr)</option>
+                  <option value="EEE">BUBT EEE (148 Cr)</option>
+                  <option value="BBA">BUBT BBA (126 Cr)</option>
+                  <option value="English">BUBT English (126 Cr)</option>
+                  <option value="Law">BUBT Law (136 Cr)</option>
+                  <option value="Textile">BUBT Textile (160 Cr)</option>
+                  <option value="Civil">BUBT Civil (160 Cr)</option>
+                  <option value="Economics">BUBT Economics (126 Cr)</option>
+                  <option value="Architecture">BUBT Architecture (195 Cr)</option>
+                </select>
+              </div>
+              <div class="set-r">
+                <div><div class="set-nm">Change Local Password</div><div class="set-dc">Update your offline PBKDF2-HMAC-SHA256 credential</div></div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <input class="inp-s2" id="set-cur-pw" type="password" placeholder="Current" style="width:110px;">
+                  <input class="inp-s2" id="set-new-pw" type="password" placeholder="New (8+ chars)" style="width:120px;">
+                  <button class="btn-xs" onclick="changeUserPassword()">Update</button>
+                </div>
+              </div>
             </div>
 
             <!-- Academic Goals Tab -->
             <div class="set-tab-panel" id="set-tab-goals" style="display:none;">
               <div class="set-r"><div><div class="set-nm">Graduation Goal CGPA</div><div class="set-dc">Target cumulative GPA for Dean's honor roll / waiver pacing</div></div><input class="inp-s2" id="set-goal" value="3.85" type="number" step="0.01"></div>
-              <div class="set-r"><div><div class="set-nm">Total Program Credits</div><div class="set-dc">Standard BUBT CSE curriculum requirement</div></div><span style="font-weight:700;color:var(--sky);">142 Credits</span></div>
+              <div class="set-r"><div><div class="set-nm">Total Program Credits</div><div class="set-dc">Curriculum requirement for selected BUBT department</div></div><span id="set-prog-cr-lbl" style="font-weight:700;color:var(--sky);">142 Credits</span><input type="hidden" id="set-prog-cr" value="142"></div>
             </div>
 
             <!-- Notifications Tab -->
@@ -2653,7 +2688,7 @@ body.dark-mode .ai-act-btn:hover {
 
             <!-- AI Tab -->
             <div class="set-tab-panel" id="set-tab-ai" style="display:none;">
-              <div class="set-r"><div><div class="set-nm">Offline AI Engine (Llama 3.2 1B)</div><div class="set-dc">On-device neural inference engine (100% Offline / Zero cloud dependency)</div></div><span style="font-size:12px;font-weight:600;color:var(--ok);padding:4px 10px;border-radius:12px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);">ACTIVE (ON-DEVICE)</span></div>
+              <div class="set-r"><div><div class="set-nm">Offline AI Engine (Qwen 2.5 3B)</div><div class="set-dc">On-device neural inference engine (100% Offline / Zero cloud dependency)</div></div><span style="font-size:12px;font-weight:600;color:var(--ok);padding:4px 10px;border-radius:12px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);">ACTIVE (ON-DEVICE)</span></div>
               <div class="set-r"><div><div class="set-nm">Offline ML Risk Classifier</div><div class="set-dc">Random Forest ensemble for real-time academic risk forecasting</div></div><span style="font-size:12px;font-weight:600;color:var(--ok);padding:4px 10px;border-radius:12px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);">READY (&lt; 5ms)</span></div>
               <input type="hidden" id="set-gemini-key" value="">
             </div>
@@ -4103,16 +4138,107 @@ function switchSettingTab(tab, el) {
   if (pt && titles[tab]) pt.textContent = titles[tab];
 }
 
+async function exportClearancePdf() {
+  showToast('⏳ Generating BUBT Clearance Audit PDF...');
+  if (window.pywebview && window.pywebview.api && window.pywebview.api.export_clearance_pdf) {
+    try {
+      var res = await window.pywebview.api.export_clearance_pdf(currentStudentId);
+      if (res && res.success) {
+        showToast('✓ ' + (res.message || 'Clearance PDF generated'));
+        return;
+      }
+      showToast('✕ ' + (res && res.error ? res.error : 'Export failed'), true);
+    } catch (e) {
+      showToast('✕ Clearance PDF error: ' + e, true);
+    }
+  }
+}
+
+async function projectFinalMarksUI() {
+  var mid = parseFloat(document.getElementById('mk-mid').value || '0');
+  var cont = parseFloat(document.getElementById('mk-cont').value || '0');
+  var tgt = document.getElementById('mk-target').value || 'A+';
+  var outEl = document.getElementById('mk-res');
+  if (window.pywebview && window.pywebview.api && window.pywebview.api.project_final_marks) {
+    try {
+      var res = await window.pywebview.api.project_final_marks(mid, cont, tgt);
+      if (res && res.success) {
+        outEl.textContent = res.feasible
+          ? 'Pre-Final: ' + res.pre_final_total + '/60 → Need ' + res.required_final + '/40 in Final for ' + res.target_letter
+          : 'Pre-Final: ' + res.pre_final_total + '/60 → ' + res.target_letter + ' requires ' + res.required_final + '/40 (>40, not feasible)';
+        outEl.style.color = res.feasible ? 'var(--ok)' : 'var(--err)';
+        return;
+      }
+      outEl.textContent = res && res.error ? res.error : 'Invalid input';
+      outEl.style.color = 'var(--err)';
+    } catch (e) {
+      outEl.textContent = 'Error: ' + e;
+    }
+  }
+}
+
+async function importBubtNxUI() {
+  var raw = (document.getElementById('nx-import-box').value || '').trim();
+  if (!raw) { showToast('Paste BUBT NX rows or CSV first.', true); return; }
+  if (window.pywebview && window.pywebview.api && window.pywebview.api.import_bubt_nx_text) {
+    try {
+      var res = await window.pywebview.api.import_bubt_nx_text(raw, currentStudentId);
+      if (res && res.success) {
+        showToast('✓ Imported ' + res.imported + ' course record(s) offline');
+        document.getElementById('nx-import-box').value = '';
+        return;
+      }
+      showToast('✕ ' + (res && res.error ? res.error : 'Import failed'), true);
+    } catch (e) {
+      showToast('✕ Import error: ' + e, true);
+    }
+  }
+}
+
+var BUBT_DEPT_CREDITS = {
+  CSE: 142, EEE: 148, BBA: 126, English: 126,
+  Law: 136, Textile: 160, Civil: 160, Economics: 126, Architecture: 195
+};
+
+function onDeptChange(dept) {
+  var cr = BUBT_DEPT_CREDITS[dept] || 142;
+  var inp = document.getElementById('set-prog-cr');
+  var lbl = document.getElementById('set-prog-cr-lbl');
+  if (inp) inp.value = cr;
+  if (lbl) lbl.textContent = cr + ' Credits';
+}
+
+async function changeUserPassword() {
+  var curPw = (document.getElementById('set-cur-pw').value || '');
+  var newPw = (document.getElementById('set-new-pw').value || '');
+  if (!curPw || newPw.length < 8) {
+    showToast('Enter current password and a new 8+ character password.', true);
+    return;
+  }
+  if (window.pywebview && window.pywebview.api && window.pywebview.api.change_password) {
+    var res = await window.pywebview.api.change_password(curPw, newPw);
+    if (res && res.success) {
+      document.getElementById('set-cur-pw').value = '';
+      document.getElementById('set-new-pw').value = '';
+      showToast('✓ Password updated locally');
+    } else {
+      showToast('✕ ' + (res && res.error ? res.error : 'Failed'), true);
+    }
+  }
+}
+
 async function saveSettings() {
   var name = (document.getElementById('set-name').value || '').trim();
   var goal = parseFloat(document.getElementById('set-goal').value) || 3.85;
-  var geminiKey = (document.getElementById('set-gemini-key') ? document.getElementById('set-gemini-key').value : '').trim();
+  var dept = (document.getElementById('set-dept') ? document.getElementById('set-dept').value : 'CSE');
+  var progCr = parseFloat(document.getElementById('set-prog-cr') ? document.getElementById('set-prog-cr').value : '142') || 142;
 
   var payload = {
     user_id: currentStudentId,
     display_name: name,
-    target_cgpa: goal,
-    gemini_api_key: geminiKey
+    department: dept,
+    program_credits: progCr,
+    target_cgpa: goal
   };
 
   if (window.pywebview && window.pywebview.api) {
