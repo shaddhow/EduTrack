@@ -47,46 +47,51 @@
    PREMIUM LINEAR / RAYCAST DARK MODE (DEFAULT)
 ═══════════════════════════════════════ */
 body.dark-mode{
+  color-scheme:dark;
+  --sky:#38bdf8;--sky2:#7dd3fc;--sky3:#bae6fd;
+  --deep:#38bdf8;--deeper:#7dd3fc;--deepest:#0ea5e9;
   --bg-page:#06090e;
   --bg-main:radial-gradient(ellipse 80% 50% at 50% -15%, rgba(14, 165, 233, 0.08), transparent 70%), #070b12;
-  --bg-card:rgba(13, 19, 33, 0.78);
-  --bg-card-hover:rgba(20, 30, 52, 0.9);
-  --border-card:1px solid rgba(255, 255, 255, 0.08);
+  --bg-card:rgba(13, 19, 33, 0.82);
+  --bg-card-hover:rgba(20, 30, 52, 0.94);
+  --border-card:1px solid rgba(255, 255, 255, 0.10);
   --shadow-card:0 4px 24px -2px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --shadow-hover:0 14px 36px -4px rgba(0, 0, 0, 0.75), 0 0 24px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --topbar-bg:rgba(7, 11, 18, 0.85);
-  --topbar-border:1px solid rgba(255, 255, 255, 0.07);
-  --input-bg:rgba(13, 19, 33, 0.75);
-  --input-border:1px solid rgba(255, 255, 255, 0.12);
+  --topbar-bg:rgba(7, 11, 18, 0.88);
+  --topbar-border:1px solid rgba(255, 255, 255, 0.08);
+  --input-bg:rgba(15, 23, 42, 0.88);
+  --input-border:1px solid rgba(148, 163, 184, 0.24);
   --lc-bg:rgba(9, 14, 24, 0.88);
   --lc-border:1px solid rgba(255, 255, 255, 0.08);
   --ink:#f8fafc;
-  --ink2:#cbd5e1;
-  --mid:#94a3b8;
-  --muted:#64748b;
-  --light:rgba(255, 255, 255, 0.04);
+  --ink2:#e2e8f0;
+  --mid:#cbd5e1;
+  --muted:#94a3b8;
+  --light:rgba(255, 255, 255, 0.05);
   --white:#0d1321;
-  --chart-grid:rgba(255, 255, 255, 0.05);
-  --chart-text:#94a3b8;
-  --chat-bg:rgba(10, 15, 27, 0.75);
-  --chat-ai-bubble:rgba(15, 23, 42, 0.9);
-  --drawer-bg:rgba(9, 14, 24, 0.96);
-  --drawer-border:1px solid rgba(255, 255, 255, 0.08);
+  --ok:#34d399;--warn:#fbbf24;--err:#f87171;
+  --chart-grid:rgba(255, 255, 255, 0.06);
+  --chart-text:#cbd5e1;
+  --chat-bg:rgba(10, 15, 27, 0.82);
+  --chat-ai-bubble:rgba(15, 23, 42, 0.92);
+  --drawer-bg:rgba(9, 14, 24, 0.97);
+  --drawer-border:1px solid rgba(255, 255, 255, 0.10);
   --drawer-text:#f8fafc;
 }
 
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{
   height:100%;margin:0;padding:0;
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  font-feature-settings:'cv02','cv03','cv04','cv11','tnum';
+  font-family:'Segoe UI Variable','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  font-size:14px;line-height:1.5;
+  font-variant-numeric:tabular-nums;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   background:var(--bg-page);color:var(--ink);
   overflow:hidden;transition:background .25s ease,color .25s ease;
 }
 .sb-nm, .lh-nm, .w-nm, .gsc-val, .rw-v, .lc-h2, .gc-t, .ai-drawer-name, .lh-h1 {
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,sans-serif;
   letter-spacing: -0.025em;
 }
 .gsc-val, .rw-v, .wsi-v, .lhst-v, .rtbl td, #stat-cgpa, #strip-cgpa, #sim-req-gpa {
@@ -131,7 +136,7 @@ html,body{
 .sp-track{width:230px;margin:0 auto;}
 .sp-bar-bg{height:4px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden;margin-bottom:10px;}
 .sp-bar{height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.4),#fff);transition:width .05s linear;}
-.sp-pct{font-size:11px;color:rgba(255,255,255,.65);letter-spacing:.5px;}
+.sp-pct{font-size:12px;color:rgba(255,255,255,.65);letter-spacing:.5px;}
 
 /* ═══════════════════════════════════════
    PAGES SYSTEM
@@ -169,7 +174,7 @@ body.dark-mode #login-page{
   display:inline-flex;align-items:center;gap:8px;
   background:rgba(255,255,255,.24);backdrop-filter:blur(16px);
   border:1px solid rgba(255,255,255,.45);border-radius:40px;
-  padding:6px 16px;font-size:11.5px;font-weight:700;color:var(--ink2);
+  padding:6px 16px;font-size:12px;font-weight:700;color:var(--ink2);
   letter-spacing:.3px;margin-bottom:2.2rem;width:fit-content;
 }
 .lh-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--deepest);animation:pulse 2s infinite;}
@@ -197,8 +202,8 @@ body.dark-mode .lh-h1 em{color:var(--sky2);}
 }
 body.dark-mode .lhst{background:rgba(15,23,42,.65);border-color:rgba(255,255,255,.08);}
 .lhst-v{font-size:1.55rem;font-weight:900;color:var(--ink);line-height:1;}
-.lhst-l{font-size:9px;text-transform:uppercase;letter-spacing:.9px;color:var(--mid);margin-top:3px;}
-.lhst-t{font-size:10px;color:var(--ok);font-weight:700;margin-top:3px;}
+.lhst-l{font-size:11.5px;text-transform:uppercase;letter-spacing:.9px;color:var(--mid);margin-top:3px;}
+.lhst-t{font-size:11.5px;color:var(--ok);font-weight:700;margin-top:3px;}
 .lh-chart{
   background:rgba(255,255,255,.28);backdrop-filter:blur(24px);
   border:1.5px solid rgba(255,255,255,.5);border-radius:18px;
@@ -206,8 +211,8 @@ body.dark-mode .lhst{background:rgba(15,23,42,.65);border-color:rgba(255,255,255
 }
 body.dark-mode .lh-chart{background:rgba(15,23,42,.65);border-color:rgba(255,255,255,.08);}
 .lhc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
-.lhc-t{font-size:11px;font-weight:700;color:var(--ink2);}
-.lhc-b{font-size:10px;padding:3px 10px;border-radius:20px;background:rgba(5,150,105,.14);border:1px solid rgba(5,150,105,.25);color:var(--ok);font-weight:700;}
+.lhc-t{font-size:12px;font-weight:700;color:var(--ink2);}
+.lhc-b{font-size:11.5px;padding:3px 10px;border-radius:20px;background:rgba(5,150,105,.14);border:1px solid rgba(5,150,105,.25);color:var(--ok);font-weight:700;}
 
 /* Right glass login card */
 .lc{
@@ -221,7 +226,7 @@ body.dark-mode .lh-chart{background:rgba(15,23,42,.65);border-color:rgba(255,255
   box-shadow:-50px 0 120px rgba(3,105,161,.1),inset 1px 0 0 rgba(255,255,255,.8);
 }
 .lc-top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;}
-.lc-sec{display:inline-flex;align-items:center;gap:6px;background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.22);border-radius:30px;padding:5px 13px;font-size:10px;font-weight:700;color:var(--deep);text-transform:uppercase;letter-spacing:.6px;}
+.lc-sec{display:inline-flex;align-items:center;gap:6px;background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.22);border-radius:30px;padding:5px 13px;font-size:11.5px;font-weight:700;color:var(--deep);text-transform:uppercase;letter-spacing:.6px;}
 body.dark-mode .lc-sec{color:var(--sky2);}
 .theme-pill-btn{
   background:rgba(255,255,255,.45);
@@ -229,7 +234,7 @@ body.dark-mode .lc-sec{color:var(--sky2);}
   -webkit-backdrop-filter:blur(12px) saturate(160%);
   border:1px solid rgba(255,255,255,.7);
   box-shadow:0 2px 8px rgba(14,165,233,.1), inset 0 1px 1px rgba(255,255,255,.8);
-  padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:700;
+  padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;
   color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;
   transition:all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -259,7 +264,7 @@ body.dark-mode .theme-pill-btn{
 body.dark-mode .rtabs{background:rgba(15,23,42,0.8);border-color:rgba(255,255,255,0.08);}
 body.dark-mode .rtab.active{background:linear-gradient(135deg, #0284c7, #0369a1);color:#fff;box-shadow:0 4px 16px rgba(14,165,233,.3);}
 .fl{margin-bottom:1rem;}
-.fl label{display:block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:5px;}
+.fl label{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:5px;}
 .fi{
   width:100%;padding:11px 14px;border-radius:11px;
   background:var(--input-bg);border:var(--input-border);
@@ -285,7 +290,7 @@ body.dark-mode .fg a{color:var(--sky2);}
 .btn-sign:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(14,165,233,.45);}
 .div-or{display:flex;align-items:center;gap:10px;margin:1.1rem 0;}
 .div-or::before,.div-or::after{content:'';flex:1;height:1px;background:rgba(14,165,233,.15);}
-.div-or span{font-size:11px;color:var(--muted);}
+.div-or span{font-size:12px;color:var(--muted);}
 .demo-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .btn-dm{
   padding:10px 14px;border-radius:12px;
@@ -313,7 +318,7 @@ body.dark-mode .btn-dm:hover{
   border-color:var(--sky);
   box-shadow:0 6px 20px rgba(0,0,0,0.6);
 }
-.lc-ft{font-size:10.5px;color:var(--muted);text-align:center;margin-top:1.3rem;line-height:1.5;}
+.lc-ft{font-size:12px;color:var(--muted);text-align:center;margin-top:1.3rem;line-height:1.5;}
 
 /* ═══════════════════════════════════════
    APP SHELL
@@ -332,8 +337,8 @@ body.dark-mode .btn-dm:hover{
 .sb-brand{padding:1.25rem 1.2rem 1.1rem;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;gap:11px;position:relative;}
 .sb-ico{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg, rgba(14,165,233,.15), rgba(2,132,199,.25));border:1px solid rgba(14,165,233,.3);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#0284c7;}
 .sb-nm{font-size:15.5px;font-weight:800;color:#0f172a;letter-spacing:-.3px;}
-.sb-st{font-size:9.5px;color:#64748b;letter-spacing:1.2px;font-weight:600;}
-.sb-sec{font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1.5px;padding:1rem 1.2rem .45rem;font-weight:700;}
+.sb-st{font-size:11.5px;color:#64748b;letter-spacing:1.2px;font-weight:600;}
+.sb-sec{font-size:11.5px;color:#94a3b8;text-transform:uppercase;letter-spacing:1.5px;padding:1rem 1.2rem .45rem;font-weight:700;}
 .nav-i{
   display:flex;align-items:center;gap:10px;padding:8px 12px;margin:2px 10px;
   border-radius:9px;cursor:pointer;color:#475569;font-size:13px;font-weight:500;
@@ -348,7 +353,7 @@ body.dark-mode .btn-dm:hover{
 .u-pill{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;margin-bottom:9px;}
 .u-av{width:36px;height:36px;border-radius:10px;background:rgba(14,165,233,.12);border:1px solid rgba(14,165,233,.25);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#0284c7;flex-shrink:0;}
 .u-nm{font-size:13px;font-weight:700;color:#0f172a;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.u-rl{font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;}
+.u-rl{font-size:12px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;}
 .btn-so{width:100%;padding:8.5px;border-radius:9px;border:1px solid #e2e8f0;background:#ffffff;color:#64748b;font-size:12px;cursor:pointer;transition:var(--t);font-weight:600;}
 .btn-so:hover{background:#fee2e2;color:#dc2626;border-color:#fca5a5;}
 .sb-theme-toggle{
@@ -434,7 +439,7 @@ body.dark-mode .btn-so:hover {
   display:flex;align-items:center;justify-content:space-between;
   position:sticky;top:0;z-index:10;
 }
-.tb-bc{font-size:11.5px;color:var(--muted);margin-bottom:2px;}
+.tb-bc{font-size:12px;color:var(--muted);margin-bottom:2px;}
 .tb-t{font-size:1.25rem;font-weight:800;color:var(--ink);}
 .tb-r{display:flex;align-items:center;gap:10px;}
 .live-p{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:rgba(5,150,105,.08);border:1px solid rgba(5,150,105,.22);font-size:12px;color:var(--ok);font-weight:700;}
@@ -557,7 +562,7 @@ body.dark-mode .w-hero{
 .w-av{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg, #0284c7, #2563eb);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0;transition:var(--t);}
 .w-av:hover{transform:scale(1.04);}
 .w-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
-.wtg{font-size:10.5px;padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e2e8f0;font-weight:600;text-transform:uppercase;letter-spacing:.4px;}
+.wtg{font-size:12px;padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e2e8f0;font-weight:600;text-transform:uppercase;letter-spacing:.4px;}
 body.dark-mode .wtg{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;}
 .w-nm{font-size:1.3rem;font-weight:800;color:#fff;}
 .w-mt{font-size:12.5px;color:rgba(255,255,255,.72);margin-top:2px;}
@@ -573,7 +578,7 @@ body.dark-mode .wbtn.s:hover{background:#7dd3fc;box-shadow:0 0 16px rgba(56,189,
 .w-strip{background:rgba(0,0,0,.25);backdrop-filter:blur(8px);padding:.8rem 2rem;display:flex;align-items:center;gap:2.2rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.06);}
 body.dark-mode .w-strip{background:rgba(0,0,0,.35);border-top:1px solid rgba(255,255,255,0.05);}
 .wsi{display:flex;align-items:center;gap:10px;}
-.wsi-l{font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.8px;font-weight:600;}
+.wsi-l{font-size:12px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.8px;font-weight:600;}
 .wsi-v{font-size:14px;font-weight:800;color:#fff;}
 .wsi-bar{width:80px;height:5px;background:rgba(255,255,255,.16);border-radius:3px;overflow:hidden;}
 .wsi-f{height:100%;background:rgba(255,255,255,.8);border-radius:3px;animation:fillGrow 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;}
@@ -596,11 +601,11 @@ body.dark-mode .w-strip{background:rgba(0,0,0,.35);border-top:1px solid rgba(255
 .rw-ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
 .rw-v{font-size:1.35rem;font-weight:900;color:var(--deep);transition:all .3s;}
 body.dark-mode .rw-v{color:var(--sky2);}
-.rw-l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700;}
+.rw-l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700;}
 .ring-info .ri-t{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:4px;}
 .ring-info .ri-s{font-size:12.5px;color:var(--mid);margin-bottom:10px;}
 .ri-tags{display:flex;gap:6px;flex-wrap:wrap;}
-.ritag{font-size:11px;padding:3px 9px;border-radius:6px;font-weight:600;}
+.ritag{font-size:12px;padding:3px 9px;border-radius:6px;font-weight:600;}
 .ritag.b{background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.2);color:var(--deep);}
 body.dark-mode .ritag.b{color:var(--sky2);}
 .ritag.g{background:rgba(5,150,105,.08);border:1px solid rgba(5,150,105,.2);color:var(--ok);}
@@ -638,7 +643,7 @@ body.dark-mode .gsc:nth-child(1)::before{background:linear-gradient(90deg, #38bd
 body.dark-mode .gsc:nth-child(2)::before{background:linear-gradient(90deg, #818cf8, #c084fc);}
 body.dark-mode .gsc:nth-child(3)::before{background:linear-gradient(90deg, #34d399, #10b981);}
 body.dark-mode .gsc:nth-child(4)::before{background:linear-gradient(90deg, #fbbf24, #f87171);}
-.gsc-lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px;font-weight:700;}
+.gsc-lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px;font-weight:700;}
 .gsc-val{font-size:2.2rem;font-weight:900;line-height:1;margin-bottom:5px;}
 .gsc:nth-child(1) .gsc-val{color:var(--sky);}
 .gsc:nth-child(2) .gsc-val{color:var(--deep);}
@@ -654,7 +659,7 @@ body.dark-mode .gsc:nth-child(4) .gsc-val{color:#fbbf24;}
 .gsc:nth-child(2) .gsc-fill{background:linear-gradient(90deg,var(--deep),var(--sky));}
 .gsc:nth-child(3) .gsc-fill{background:linear-gradient(90deg,var(--deepest),var(--deep));}
 .gsc:nth-child(4) .gsc-fill{background:linear-gradient(90deg,var(--ok),#34d399);}
-.gsc-hint{font-size:11.5px;color:var(--mid);font-weight:500;}
+.gsc-hint{font-size:12px;color:var(--mid);font-weight:500;}
 
 /* ═══════════ ENROLLED COURSES & MARKS RADAR ═══════════ */
 .ci-summary-badge{
@@ -687,7 +692,7 @@ body.dark-mode .ci-badge{color:var(--sky2);background:rgba(14,165,233,.18);}
 .ci-info{display:flex;flex-direction:column;gap:3px;}
 .ci-code{font-size:14.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;}
 .ci-cr{
-  font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;
+  font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;
   background:rgba(14,165,233,.1);color:var(--deep);border:1px solid rgba(14,165,233,.2);
 }
 body.dark-mode .ci-cr{color:var(--sky2);}
@@ -695,7 +700,7 @@ body.dark-mode .ci-cr{color:var(--sky2);}
 .ci-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mid);margin-top:2px;}
 .ci-right{display:flex;align-items:center;gap:16px;}
 .ci-bar-wrap{display:flex;flex-direction:column;gap:4px;min-width:120px;}
-.ci-bar-lbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:600;}
+.ci-bar-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600;}
 .ci-bar{height:6px;background:rgba(14,165,233,.12);border-radius:3px;overflow:hidden;}
 .ci-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--sky),var(--sky3));}
 .ci-grade-pill{
@@ -737,7 +742,7 @@ body.dark-mode .waiver-val{color:var(--sky2);}
 .waiver-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 6px;}
 .w-step{padding:7px;border-radius:8px;background:rgba(14,165,233,.06);border:1px solid rgba(14,165,233,.14);text-align:center;}
 .w-step.active{background:linear-gradient(135deg,var(--deepest),var(--deep));border-color:var(--sky);color:#fff;}
-.w-step-lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;font-weight:700;}
+.w-step-lbl{font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700;}
 .w-step.active .w-step-lbl{color:rgba(255,255,255,.85);}
 .w-step-val{font-size:12px;font-weight:800;color:var(--ink);margin-top:2px;}
 .w-step.active .w-step-val{color:#fff;}
@@ -751,12 +756,12 @@ body.dark-mode .waiver-val{color:var(--sky2);}
 .mile-date-badge{
   padding:5px 8px;border-radius:9px;
   background:rgba(14,165,233,.12);border:1px solid rgba(14,165,233,.24);
-  color:var(--deep);font-size:11px;font-weight:800;text-align:center;line-height:1.2;min-width:48px;
+  color:var(--deep);font-size:12px;font-weight:800;text-align:center;line-height:1.2;min-width:48px;
 }
 body.dark-mode .mile-date-badge{color:var(--sky2);}
 .mile-info{flex:1;}
 .mile-title{font-size:13.5px;font-weight:800;color:var(--ink);}
-.mile-sub{font-size:11.5px;color:var(--muted);margin-top:2px;}
+.mile-sub{font-size:12px;color:var(--muted);margin-top:2px;}
 
 /* ═══════════ QUICK ACADEMIC TOOLS GRID ═══════════ */
 .quick-tools-grid{
@@ -792,7 +797,7 @@ body.dark-mode .q-tool-ico{
 }
 .q-tool-text{display:flex;flex-direction:column;gap:3px;}
 .q-tool-title{font-size:14px;font-weight:800;color:var(--ink);}
-.q-tool-desc{font-size:11.5px;color:var(--muted);line-height:1.4;}
+.q-tool-desc{font-size:12px;color:var(--muted);line-height:1.4;}
 
 /* Generic Glass Card */
 .gc{
@@ -816,7 +821,7 @@ body.dark-mode .q-tool-ico{
 .sch-c{font-size:15px;font-weight:800;color:var(--ink);}
 .sch-r{font-size:12.5px;color:var(--muted);margin-top:2px;}
 .ins-box{background:linear-gradient(135deg,rgba(14,165,233,.07),rgba(3,105,161,.04));border:1px solid rgba(14,165,233,.14);border-radius:12px;padding:13px 15px;margin-top:12px;}
-.ins-st{font-size:11px;color:var(--sky);font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
+.ins-st{font-size:12px;color:var(--sky);font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
 .ins-t{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:3px;}
 .ins-s{font-size:13px;color:var(--mid);line-height:1.4;}
 .btn-ai{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 17px;border-radius:20px;border:none;background:linear-gradient(135deg,var(--deepest),var(--deep),var(--sky));color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:var(--t);}
@@ -835,7 +840,7 @@ body.dark-mode .btn-link{color:var(--sky2);}
 .tj-hero::before{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06);}
 .tj-hero::after{content:'';position:absolute;right:80px;bottom:-60px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.04);}
 .tj-ht{font-size:1.05rem;font-weight:700;color:#fff;position:relative;}
-.tj-hs{font-size:11px;color:rgba(255,255,255,.65);position:relative;margin-top:3px;}
+.tj-hs{font-size:12px;color:rgba(255,255,255,.65);position:relative;margin-top:3px;}
 .tj-pac{background:rgba(5,150,105,.22);border:1px solid rgba(5,150,105,.35);color:#6ee7b7;font-size:12px;font-weight:700;padding:7px 16px;border-radius:20px;position:relative;}
 .tj-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:1.4rem;}
 .tjs{background:var(--bg-card);backdrop-filter:blur(20px);border:var(--border-card);border-radius:14px;padding:1.2rem;box-shadow:var(--shadow-card);}
@@ -868,7 +873,7 @@ body.dark-mode .btn-link{color:var(--sky2);}
 .roadmap-tbl th {
   text-align: left;
   padding: 9px 12px;
-  font-size: 10.5px;
+  font-size:12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -889,7 +894,7 @@ body.dark-mode .btn-link{color:var(--sky2);}
   gap: 4px;
   padding: 3px 9px;
   border-radius: 12px;
-  font-size: 11px;
+  font-size:12px;
   font-weight: 700;
 }
 .tj-badge.done { background: rgba(5, 150, 105, 0.12); color: var(--ok); border: 1px solid rgba(5, 150, 105, 0.25); }
@@ -926,9 +931,17 @@ body.dark-mode .btn-add{color:var(--sky2);}
 .btn-add:hover{background:rgba(14,165,233,.12);}
 .btn-calc{width:100%;padding:12px;border-radius:11px;border:none;background:linear-gradient(135deg,var(--deepest),var(--deep),var(--sky));color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:11px;transition:var(--t);}
 .btn-calc:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(14,165,233,.3);}
-.sc-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(14,165,233,.08);font-size:13px;}
+.sc-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(14,165,233,.08);font-size:13.5px;}
 .sc-row:last-child{border-bottom:none;}
-.inp-s2{padding:8px 12px;border-radius:9px;border:var(--input-border);background:var(--input-bg);backdrop-filter:blur(8px);color:var(--ink);font-size:13.5px;outline:none;min-width:120px;font-weight:600;}
+.inp-s2{padding:9px 12px;border-radius:10px;border:var(--input-border);background:var(--input-bg);backdrop-filter:blur(8px);color:var(--ink);font-family:inherit;font-size:13.5px;outline:none;min-width:120px;font-weight:600;transition:border-color .2s ease, box-shadow .2s ease;}
+.inp-s2:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(14,165,233,.18);}
+body.dark-mode select.inp-s2 option{background:#0f172a;color:#f8fafc;}
+.set-r{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid rgba(148,163,184,.14);}
+.set-r:last-child{border-bottom:none;}
+.set-nm{font-size:14px;font-weight:700;color:var(--ink);}
+.set-dc{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.gc-t{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-0.01em;}
+.gc-s{font-size:12.5px;color:var(--muted);margin-top:2px;}
 
 /* ═══════════ AI ADVISOR ═══════════ */
 .ai-bnr{
@@ -967,7 +980,7 @@ body.dark-mode .ai-av{
   padding:3px 10px;border-radius:20px;
   background:rgba(14,165,233,0.22);
   border:1px solid rgba(56,189,248,0.45);
-  font-size:10px;font-weight:700;color:#7dd3fc;
+  font-size:11.5px;font-weight:700;color:#7dd3fc;
   text-transform:uppercase;letter-spacing:0.5px;
 }
 .qp-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
@@ -1055,7 +1068,7 @@ body.dark-mode .msg.u .mb{
 .mav{
   width:34px;height:34px;border-radius:10px;
   flex-shrink:0;display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:800;letter-spacing:0.5px;
+  font-size:12px;font-weight:800;letter-spacing:0.5px;
 }
 .msg.ai .mav{
   background:rgba(14,165,233,.12);
@@ -1103,19 +1116,19 @@ body.dark-mode .msg.ai .mav{
 .an-n{text-align:center;}
 .an-nv{font-size:1.6rem;font-weight:900;color:var(--deep);}
 body.dark-mode .an-nv{color:var(--sky2);}
-.an-nl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700;}
+.an-nl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700;}
 
 /* ═══════════ ATTENDANCE & SCHEDULE ═══════════ */
 .att-g{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 .wgh{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:6px;}
-.wgl{text-align:center;font-size:11px;color:var(--muted);text-transform:uppercase;padding:3px;font-weight:700;}
+.wgl{text-align:center;font-size:12px;color:var(--muted);text-transform:uppercase;padding:3px;font-weight:700;}
 .wrow{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:5px;}
 .dsl{min-height:56px;border-radius:9px;padding:6px;background:var(--input-bg);backdrop-filter:blur(8px);border:1px solid rgba(14,165,233,.08);}
 .dsl.has{background:rgba(14,165,233,.09);border-color:rgba(14,165,233,.22);}
 .dsl.today{background:rgba(14,165,233,.14);border-color:rgba(14,165,233,.35);}
-.dt{color:var(--sky);font-weight:800;font-size:11px;}
+.dt{color:var(--sky);font-weight:800;font-size:12px;}
 .dc{color:var(--ink);font-weight:800;font-size:12px;margin-top:2px;}
-.dr{color:var(--muted);font-size:11px;}
+.dr{color:var(--muted);font-size:12px;}
 .att-r{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid rgba(14,165,233,.08);}
 .att-r:last-child{border-bottom:none;}
 .att-nm{flex:1;font-size:14px;color:var(--ink);font-weight:600;}
@@ -1177,7 +1190,7 @@ body.dark-mode .sni.active{color:var(--sky2);}
 /* ═══════════ FACULTY ═══════════ */
 .f-bnr{border-radius:18px;padding:1.6rem 2rem;margin-bottom:1.5rem;background:linear-gradient(135deg,var(--deepest),var(--deep),var(--sky));position:relative;overflow:hidden;box-shadow:0 10px 36px rgba(3,105,161,.2);}
 .f-bnr::before{content:'';position:absolute;right:-30px;top:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.05);}
-.fbsec{font-size:9px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;position:relative;}
+.fbsec{font-size:11.5px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;position:relative;}
 .fbh{font-size:1.1rem;font-weight:700;color:#fff;position:relative;margin-bottom:3px;}
 .fbs{font-size:12px;color:rgba(255,255,255,.7);position:relative;}
 .fst{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:1.5rem;}
@@ -1185,10 +1198,10 @@ body.dark-mode .sni.active{color:var(--sky2);}
 .s-inp{flex:1;padding:9px 14px;border-radius:11px;border:var(--input-border);background:var(--input-bg);backdrop-filter:blur(10px);color:var(--ink);font-size:13px;outline:none;}
 .s-inp:focus{border-color:var(--sky);}
 .rtbl{width:100%;border-collapse:collapse;}
-.rtbl th{text-align:left;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;padding:7px 11px;border-bottom:1.5px solid rgba(14,165,233,.14);}
+.rtbl th{text-align:left;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;padding:7px 11px;border-bottom:1.5px solid rgba(14,165,233,.14);}
 .rtbl td{padding:9px 11px;font-size:13px;border-bottom:1px solid rgba(14,165,233,.08);}
 .rtbl tr:hover td{background:rgba(14,165,233,.05);}
-.sbdg{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:600;}
+.sbdg{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:20px;font-size:11.5px;font-weight:600;}
 .sbdg.ok{background:rgba(5,150,105,.1);color:var(--ok);}
 
 /* ═══════════════════════════════════════
@@ -1402,7 +1415,7 @@ body.dark-mode .ai-drawer-avatar {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 9px;
+  font-size:11.5px;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 10px;
@@ -1429,7 +1442,7 @@ body.dark-mode .ai-status-badge .badge-dot {
   box-shadow: 0 0 8px #34d399;
 }
 .ai-drawer-sub {
-  font-size: 10.5px;
+  font-size:12px;
   color: var(--muted);
   margin-top: 3px;
   letter-spacing: 0.4px;
@@ -1526,7 +1539,7 @@ body.dark-mode .ai-msg.user .ai-msg-bubble {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 .ai-msg-meta {
-  font-size: 10px;
+  font-size:11.5px;
   color: var(--muted);
   margin-top: 6px;
   padding: 0 4px;
@@ -1537,7 +1550,7 @@ body.dark-mode .ai-msg.user .ai-msg-bubble {
 }
 .ai-msg-meta .tech-tag {
   color: var(--deep);
-  font-size: 9.5px;
+  font-size:11.5px;
   background: rgba(14, 165, 233, 0.1);
   padding: 1px 6px;
   border-radius: 4px;
@@ -1574,7 +1587,7 @@ body.dark-mode .ai-hud-card {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 9.5px;
+  font-size:11.5px;
   font-weight: 700;
   letter-spacing: 0.8px;
   color: #0284c7;
@@ -1593,7 +1606,7 @@ body.dark-mode .hud-pulse-ring {
   background: #38bdf8;
 }
 .ai-hud-sem {
-  font-size: 10px;
+  font-size:11.5px;
   color: var(--muted);
   font-weight: 600;
   letter-spacing: 0.3px;
@@ -1620,7 +1633,7 @@ body.dark-mode .ai-hud-grid {
   gap: 2px;
 }
 .ai-hud-lbl {
-  font-size: 9px;
+  font-size:11.5px;
   font-weight: 700;
   color: var(--muted);
   letter-spacing: 0.4px;
@@ -1639,7 +1652,7 @@ body.dark-mode .ai-hud-val {
   color: #f1f5f9;
 }
 .ai-hud-val small {
-  font-size: 9.5px;
+  font-size:11.5px;
   font-weight: 600;
   color: var(--muted);
 }
@@ -1659,7 +1672,7 @@ body.dark-mode .val-green { color: #34d399; }
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10.5px;
+  font-size:12px;
   color: var(--muted);
 }
 body.dark-mode .ai-hud-footer {
@@ -1734,7 +1747,7 @@ body.dark-mode .bento-emerald { background: rgba(52, 211, 153, 0.15); color: #34
 .bento-amber { background: rgba(245, 158, 11, 0.1); color: #d97706; }
 body.dark-mode .bento-amber { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
 .bento-arrow {
-  font-size: 11px;
+  font-size:12px;
   color: var(--muted);
   transition: transform 0.18s, color 0.18s;
 }
@@ -1757,7 +1770,7 @@ body.dark-mode .bento-title {
   color: #f1f5f9;
 }
 .bento-desc {
-  font-size: 10px;
+  font-size:11.5px;
   color: var(--muted);
   line-height: 1.3;
 }
@@ -1791,7 +1804,7 @@ body.dark-mode .ai-drawer-footer {
   border: 1px solid #e2e8f0;
   border-radius: 20px;
   color: #0369a1;
-  font-size: 11px;
+  font-size:12px;
   font-weight: 600;
   font-family: inherit;
   padding: 4px 10px;
@@ -1910,7 +1923,7 @@ body.dark-mode .ai-action-card {
   box-shadow: 0 6px 18px rgba(14, 165, 233, 0.22);
 }
 .ai-action-card .a-title {
-  font-size: 11.5px;
+  font-size:12px;
   font-weight: 800;
   color: var(--ink);
   display: flex;
@@ -1918,7 +1931,7 @@ body.dark-mode .ai-action-card {
   gap: 5px;
 }
 .ai-action-card .a-sub {
-  font-size: 10px;
+  font-size:11.5px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -1932,7 +1945,7 @@ body.dark-mode .ai-action-card {
 .ai-act-btn {
   background: transparent;
   border: none;
-  font-size: 11px;
+  font-size:12px;
   color: var(--muted);
   cursor: pointer;
   padding: 3px 8px;
@@ -2028,7 +2041,7 @@ body.dark-mode .ai-act-btn:hover {
     </div>
     <h2 class="lc-h2">Sign in to EduTrack</h2>
     <p class="lc-sub">Access your records, forecasting tools, and advising.</p>
-    <div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:7px;">Select workspace role</div>
+    <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:7px;">Select workspace role</div>
     <div class="rtabs">
       <button class="rtab active" id="rt-s" onclick="setRole('student')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2.5px;margin-right:6px;display:inline-block;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>Student</button>
       <button class="rtab" id="rt-f" onclick="setRole('faculty')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2.5px;margin-right:6px;display:inline-block;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Faculty</button>
@@ -2270,9 +2283,9 @@ body.dark-mode .ai-act-btn:hover {
               <div class="waiver-card">
                 <div class="waiver-head">
                   <div class="waiver-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;display:inline-block;"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>Target: 25% Waiver</div>
-                  <div class="waiver-val">৳18,500<span style="font-size:10px;font-weight:600;color:var(--muted)">/sem</span></div>
+                  <div class="waiver-val">৳18,500<span style="font-size:11.5px;font-weight:600;color:var(--muted)">/sem</span></div>
                 </div>
-                <div style="font-size:11px;color:var(--mid);margin-bottom:6px;">Current CGPA: <strong>3.22</strong> · Need +0.53 to reach 3.75 tier.</div>
+                <div style="font-size:12px;color:var(--mid);margin-bottom:6px;">Current CGPA: <strong>3.22</strong> · Need +0.53 to reach 3.75 tier.</div>
                 <div class="waiver-steps">
                   <div class="w-step"><div class="w-step-lbl">Base</div><div class="w-step-val">&lt;3.50</div></div>
                   <div class="w-step"><div class="w-step-lbl">15% Off</div><div class="w-step-val">3.50+</div></div>
@@ -2280,7 +2293,7 @@ body.dark-mode .ai-act-btn:hover {
                   <div class="w-step"><div class="w-step-lbl">50% Off</div><div class="w-step-val">3.90+</div></div>
                 </div>
               </div>
-              <div style="font-size:11px;color:var(--muted);line-height:1.4;">Achieving 4 A's in upcoming semesters unlocks tuition discount.</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.4;">Achieving 4 A's in upcoming semesters unlocks tuition discount.</div>
             </div>
 
             <!-- Academic Deadlines -->
@@ -2365,9 +2378,9 @@ body.dark-mode .ai-act-btn:hover {
           </div>
           <div style="position:relative;height:300px;margin-top:1rem;"><canvas id="traj"></canvas></div>
           <div class="tj-stats">
-            <div class="tjs"><div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px;">Current CGPA</div><div style="font-size:1.6rem;font-weight:900;color:var(--sky);">3.52</div><div style="font-size:11px;color:var(--ok);">▲ S4 Standing (Top 12%)</div></div>
-            <div class="tjs"><div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px;">Target Milestone</div><div style="font-size:1.6rem;font-weight:900;color:var(--deepest);" id="tj-target-val">3.88</div><div style="font-size:11px;color:var(--deep);" id="tj-target-tag">Merit Waiver Track (3.80+)</div></div>
-            <div class="tjs"><div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px;">Credit Velocity</div><div style="font-size:1.6rem;font-weight:900;color:var(--deep);">72/142</div><div style="font-size:11px;color:var(--sky);">51% Degree Completed</div></div>
+            <div class="tjs"><div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px;">Current CGPA</div><div style="font-size:1.6rem;font-weight:900;color:var(--sky);">3.52</div><div style="font-size:12px;color:var(--ok);">▲ S4 Standing (Top 12%)</div></div>
+            <div class="tjs"><div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px;">Target Milestone</div><div style="font-size:1.6rem;font-weight:900;color:var(--deepest);" id="tj-target-val">3.88</div><div style="font-size:12px;color:var(--deep);" id="tj-target-tag">Merit Waiver Track (3.80+)</div></div>
+            <div class="tjs"><div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px;">Credit Velocity</div><div style="font-size:1.6rem;font-weight:900;color:var(--deep);">72/142</div><div style="font-size:12px;color:var(--sky);">51% Degree Completed</div></div>
           </div>
         </div>
 
@@ -2468,7 +2481,7 @@ body.dark-mode .ai-act-btn:hover {
               <div style="font-size:13.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:6px;">
                 Graduation CGPA Target
               </div>
-              <div style="font-size:11px;color:var(--muted);margin-top:2px;">Slide to dynamically compute required pacing</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Slide to dynamically compute required pacing</div>
               
               <div style="display:flex;align-items:baseline;gap:8px;margin-top:14px;">
                 <span id="slider-target-val" style="font-size:2.2rem;font-weight:900;color:var(--sky);line-height:1;">3.88</span>
@@ -2477,12 +2490,12 @@ body.dark-mode .ai-act-btn:hover {
               <input type="range" class="tj-slider" min="3.25" max="4.00" step="0.01" value="3.88" id="traj-slider" oninput="updateTrajSim(this.value)">
 
               <div style="margin-top:14px;padding:12px;border-radius:10px;background:var(--bg-card);border:1px solid rgba(14,165,233,.18);">
-                <div style="font-size:10.5px;color:var(--muted);text-transform:uppercase;font-weight:700;">Required Semester GPA (S5 → S8)</div>
+                <div style="font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700;">Required Semester GPA (S5 → S8)</div>
                 <div id="sim-req-gpa" style="font-size:1.4rem;font-weight:900;color:var(--deep);margin-top:3px;">3.85 SGPA</div>
-                <div id="sim-verdict" style="font-size:11px;color:var(--ok);font-weight:600;margin-top:4px;">On track for Merit Waiver (25%–50%)</div>
+                <div id="sim-verdict" style="font-size:12px;color:var(--ok);font-weight:600;margin-top:4px;">On track for Merit Waiver (25%–50%)</div>
               </div>
 
-              <div style="margin-top:12px;font-size:11px;color:var(--muted);line-height:1.4;">
+              <div style="margin-top:12px;font-size:12px;color:var(--muted);line-height:1.4;">
                 Achieving this requires maintaining an average of <strong>4 A's and 1 A+</strong> across remaining 70 credits.
               </div>
             </div>
@@ -2499,12 +2512,12 @@ body.dark-mode .ai-act-btn:hover {
                 <div class="gc-t">Semester GPA Calculator</div>
                 <div class="gc-s">Simulate expected term grade point average (BUBT Scale)</div>
               </div>
-              <button class="btn-xs" onclick="loadEnrolledIntoCalc()" style="font-size:11.5px;padding:5px 11px;">Load Active Courses</button>
+              <button class="btn-xs" onclick="loadEnrolledIntoCalc()" style="font-size:12px;padding:5px 11px;">Load Active Courses</button>
             </div>
             <div style="display:grid;grid-template-columns:1fr 85px 65px 32px;gap:7px;padding:5px 0;border-bottom:1.5px solid rgba(14,165,233,.12);margin-bottom:2px;">
-              <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Course</div>
-              <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Grade</div>
-              <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">CR</div>
+              <div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Course</div>
+              <div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Grade</div>
+              <div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">CR</div>
               <div></div>
             </div>
             <div id="cc"></div>
@@ -2515,10 +2528,10 @@ body.dark-mode .ai-act-btn:hover {
           <div>
             <div class="gc" style="margin-bottom:14px;">
               <div class="gc-h"><div class="gc-t">CGPA Projection</div></div>
-              <div style="margin-bottom:10px;"><div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Current CGPA</div><div style="font-size:1.6rem;font-weight:900;color:var(--sky);" id="proj-curr-cgpa">3.22</div></div>
-              <div style="margin-bottom:10px;"><div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Credits Completed</div><input class="inp-s2" id="proj-cr-done" value="24" type="number" onchange="runProjection()"></div>
-              <div style="margin-bottom:10px;"><div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Total Program Credits</div><input class="inp-s2" id="proj-cr-tot" value="142" type="number" onchange="runProjection()"></div>
-              <div class="res-box"><div style="font-size:11px;color:rgba(255,255,255,.7);margin-bottom:4px;">Projected Final CGPA</div><div class="res-gpa" id="proj-final-val" style="font-size:1.9rem;">3.22</div></div>
+              <div style="margin-bottom:10px;"><div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Current CGPA</div><div style="font-size:1.6rem;font-weight:900;color:var(--sky);" id="proj-curr-cgpa">3.22</div></div>
+              <div style="margin-bottom:10px;"><div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Credits Completed</div><input class="inp-s2" id="proj-cr-done" value="24" type="number" onchange="runProjection()"></div>
+              <div style="margin-bottom:10px;"><div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Total Program Credits</div><input class="inp-s2" id="proj-cr-tot" value="142" type="number" onchange="runProjection()"></div>
+              <div class="res-box"><div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:4px;">Projected Final CGPA</div><div class="res-gpa" id="proj-final-val" style="font-size:1.9rem;">3.22</div></div>
             </div>
             <div class="gc">
               <div class="gc-h"><div class="gc-t">Grade Scale · BUBT Official</div></div>
@@ -2544,7 +2557,7 @@ body.dark-mode .ai-act-btn:hover {
             </div>
             <div class="gc" style="margin-top:14px;">
               <div class="gc-h"><div class="gc-t">Offline BUBT NX Quick Import</div></div>
-              <textarea id="nx-import-box" class="inp-s2" rows="3" style="width:100%;font-size:11.5px;resize:vertical;" placeholder="Paste BUBT NX rows or CSV, e.g.&#10;CSE 101, Structured Programming, 3.0, Fall 2025, A+"></textarea>
+              <textarea id="nx-import-box" class="inp-s2" rows="3" style="width:100%;font-size:12px;resize:vertical;" placeholder="Paste BUBT NX rows or CSV, e.g.&#10;CSE 101, Structured Programming, 3.0, Fall 2025, A+"></textarea>
               <button class="btn-calc" style="margin-top:8px;" onclick="importBubtNxUI()">Import Courses &amp; Grades Offline</button>
             </div>
           </div>
@@ -2593,7 +2606,7 @@ body.dark-mode .ai-act-btn:hover {
               <div class="an-n"><div class="an-nv" id="an-cr-goal" style="color:var(--deepest)">3.85</div><div class="an-nl">Goal</div></div>
             </div>
             <div style="height:10px;background:rgba(14,165,233,.12);border-radius:5px;overflow:hidden;"><div id="an-prog-bar" style="height:100%;width:17%;background:linear-gradient(90deg,var(--deepest),var(--deep),var(--sky2));border-radius:5px;"></div></div>
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:5px;"><span>0 CR</span><span id="an-prog-label" style="color:var(--deep);font-weight:600;">17% Complete · 24/142 CR</span><span id="an-prog-tot">142 CR</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:5px;"><span>0 CR</span><span id="an-prog-label" style="color:var(--deep);font-weight:600;">17% Complete · 24/142 CR</span><span id="an-prog-tot">142 CR</span></div>
           </div>
         </div>
       </div>
@@ -2708,7 +2721,7 @@ body.dark-mode .ai-act-btn:hover {
           <div class="gsc"><div class="gsc-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg></div><div class="gsc-lbl">Honor Roll ≥3.75</div><div class="gsc-val" id="fac-stat-honor">0</div><div class="gsc-sub">Top tier performers</div></div>
         </div>
         <div class="gc">
-          <div class="gc-h"><div><div class="gc-t">Student Roster</div><div class="gc-s">Assigned Sections Only</div></div><span style="font-size:11px;color:var(--muted)" id="fac-roster-count">Showing 1 of 1 students</span></div>
+          <div class="gc-h"><div><div class="gc-t">Student Roster</div><div class="gc-s">Assigned Sections Only</div></div><span style="font-size:12px;color:var(--muted)" id="fac-roster-count">Showing 1 of 1 students</span></div>
           <div class="s-bar"><input class="s-inp" id="faculty-search-inp" placeholder="Search student ID, name, section, CGPA, or status…" onkeyup="filterFacultyRoster()"></div>
           <table class="rtbl" id="faculty-roster-table">
             <thead><tr><th>Student ID</th><th>Name</th><th>Section</th><th>CGPA</th><th>Status</th><th>Action</th></tr></thead>
@@ -2877,7 +2890,7 @@ body.dark-mode .ai-act-btn:hover {
         <div class="sb-ico" style="width:34px;height:34px;font-size:15px;background:linear-gradient(135deg,var(--deepest),var(--sky));">?</div>
         <div>
           <div style="font-size:15px;font-weight:800;color:var(--ink);">EduTrack Workspace Guide &amp; Reference</div>
-          <div style="font-size:11px;color:var(--muted);">BUBT Department of CSE · Academic Intelligence Platform</div>
+          <div style="font-size:12px;color:var(--muted);">BUBT Department of CSE · Academic Intelligence Platform</div>
         </div>
       </div>
       <button onclick="closeHelpGuide()" class="btn-xs" style="font-size:13px;padding:4px 10px;cursor:pointer;" title="Close">&times;</button>
@@ -2885,12 +2898,12 @@ body.dark-mode .ai-act-btn:hover {
     <div class="modal-body" style="max-height:68vh;overflow-y:auto;padding:1.4rem;display:flex;flex-direction:column;gap:14px;">
       <div style="background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.2);border-radius:12px;padding:12px 14px;">
         <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px;display:flex;align-items:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg> About EduTrack</div>
-        <div style="font-size:11.5px;color:var(--mid);line-height:1.5;">EduTrack is a 100% offline-first academic management, trajectory modeling, and advising workspace designed specifically for BUBT CSE students and faculty members.</div>
+        <div style="font-size:12px;color:var(--mid);line-height:1.5;">EduTrack is a 100% offline-first academic management, trajectory modeling, and advising workspace designed specifically for BUBT CSE students and faculty members.</div>
       </div>
 
       <div>
         <div style="font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:7px;display:flex;align-items:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Workspace Navigation &amp; Modules</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:11.5px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12px;">
           <div style="padding:9px;border-radius:9px;background:var(--input-bg);border:1px solid rgba(14,165,233,.12);">
             <strong style="color:var(--deep);">01 Dashboard:</strong> Live CGPA standing, enrolled courses marks radar, waiver goals &amp; schedule.
           </div>
@@ -2914,7 +2927,7 @@ body.dark-mode .ai-act-btn:hover {
 
       <div style="background:var(--input-bg);border:1px solid rgba(14,165,233,.12);border-radius:12px;padding:11px 14px;">
         <div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> BUBT Examination &amp; Waiver Policies</div>
-        <ul style="font-size:11px;color:var(--mid);line-height:1.6;padding-left:18px;">
+        <ul style="font-size:12px;color:var(--mid);line-height:1.6;padding-left:18px;">
           <li>Minimum <strong>75% attendance</strong> is mandatory across every registered course for final exam clearance.</li>
           <li>Semester GPA ≥ <strong>3.80</strong> qualifies for BUBT Merit Scholarship (<strong>25%–50% tuition waiver</strong>), and <strong>4.00</strong> qualifies for Chairman's / Dean's Honor Roll (up to <strong>100% waiver</strong>).</li>
         </ul>
@@ -2931,7 +2944,7 @@ body.dark-mode .ai-act-btn:hover {
         <div class="sb-ico" style="width:34px;height:34px;font-size:14px;background:linear-gradient(135deg,var(--deepest),var(--sky));">GR</div>
         <div>
           <div style="font-size:15px;font-weight:800;color:var(--ink);" id="fgm-student-title">Manage Student Grades</div>
-          <div style="font-size:11px;color:var(--muted);" id="fgm-student-sub">Student ID: 20255103311 · Section: 06</div>
+          <div style="font-size:12px;color:var(--muted);" id="fgm-student-sub">Student ID: 20255103311 · Section: 06</div>
         </div>
       </div>
       <button onclick="closeFacultyGradeModal()" class="btn-xs" style="font-size:14px;padding:4px 10px;cursor:pointer;" title="Close">&times;</button>
@@ -2940,15 +2953,15 @@ body.dark-mode .ai-act-btn:hover {
       <div id="fgm-toast" style="display:none;padding:10px 14px;border-radius:10px;font-size:12px;font-weight:600;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:#22c55e;"></div>
       <div style="background:var(--input-bg);border:1px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.6px;">Current CGPA</div>
+          <div style="font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.6px;">Current CGPA</div>
           <div style="font-size:22px;font-weight:800;color:var(--deep);" id="fgm-curr-cgpa">3.22</div>
         </div>
         <div>
-          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.6px;">Academic Standing</div>
+          <div style="font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.6px;">Academic Standing</div>
           <div style="font-size:13px;font-weight:700;color:var(--ok);" id="fgm-curr-standing">Good Standing</div>
         </div>
         <div>
-          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.6px;">Completed Credits</div>
+          <div style="font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.6px;">Completed Credits</div>
           <div style="font-size:16px;font-weight:800;color:var(--sky);" id="fgm-curr-credits">24 / 142 CR</div>
         </div>
       </div>
@@ -2956,7 +2969,7 @@ body.dark-mode .ai-act-btn:hover {
       <div>
         <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
           <span>Enrolled Courses &amp; Grade Adjustment</span>
-          <span style="font-size:11px;color:var(--muted);">Select letter grade &amp; click Save</span>
+          <span style="font-size:12px;color:var(--muted);">Select letter grade &amp; click Save</span>
         </div>
         <table class="rtbl" id="fgm-courses-table">
           <thead>
@@ -3131,7 +3144,7 @@ function renderAttendanceAndSchedule(data) {
           html += '  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">';
           html += '    <span style="font-size:12.5px;font-weight:700;color:var(--ink);">' + day + '</span>';
           if (isToday) {
-            html += '    <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;background:var(--sky);color:#fff;">Today</span>';
+            html += '    <span style="font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:12px;background:var(--sky);color:#fff;">Today</span>';
           }
           html += '  </div>';
           html += '  <div style="display:flex;flex-direction:column;gap:6px;">';
@@ -3141,7 +3154,7 @@ function renderAttendanceAndSchedule(data) {
             html += '        <span style="font-weight:800;color:var(--sky);min-width:65px;">' + (item.course_code || '') + '</span>';
             html += '        <span style="color:var(--ink2);font-weight:500;">' + (item.course_title || '') + '</span>';
             html += '      </div>';
-            html += '      <div style="display:flex;align-items:center;gap:14px;font-size:11.5px;color:var(--muted);">';
+            html += '      <div style="display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted);">';
             html += '        <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1.5px;margin-right:4px;display:inline-block;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>' + (item.time || '') + '</span>';
             html += '        <span style="font-weight:600;color:var(--ink);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1.5px;margin-right:4px;display:inline-block;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>' + (item.room || '') + '</span>';
             html += '      </div>';
@@ -3170,8 +3183,8 @@ function renderAttendanceAndSchedule(data) {
         var isCleared = (pct >= 75.0);
         var statusColor = isCleared ? 'var(--ok)' : (pct >= 65 ? 'var(--warn)' : 'var(--err)');
         var statusBadge = isCleared 
-          ? '<span style="font-size:10px;font-weight:700;color:var(--ok);padding:2px 8px;border-radius:12px;background:rgba(5,150,105,0.1);border:1px solid rgba(5,150,105,0.25);">✓ Cleared (≥75%)</span>'
-          : '<span style="font-size:10px;font-weight:700;color:var(--err);padding:2px 8px;border-radius:12px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.25);">⚠ Shortage (<75%)</span>';
+          ? '<span style="font-size:11.5px;font-weight:700;color:var(--ok);padding:2px 8px;border-radius:12px;background:rgba(5,150,105,0.1);border:1px solid rgba(5,150,105,0.25);">✓ Cleared (≥75%)</span>'
+          : '<span style="font-size:11.5px;font-weight:700;color:var(--err);padding:2px 8px;border-radius:12px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.25);">⚠ Shortage (<75%)</span>';
 
         aHtml += '<div style="background:var(--bg-card);border:var(--border-card);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-card);">';
         aHtml += '  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">';
@@ -3191,11 +3204,11 @@ function renderAttendanceAndSchedule(data) {
         aHtml += '  </div>';
 
         // Stats & Quick Adjust Action Buttons
-        aHtml += '  <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--mid);padding-top:6px;border-top:1px solid rgba(14,165,233,0.08);">';
+        aHtml += '  <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--mid);padding-top:6px;border-top:1px solid rgba(14,165,233,0.08);">';
         aHtml += '    <span>Present: <strong>' + rec.attended_classes + '</strong> of <strong>' + rec.total_classes + '</strong> classes</span>';
         aHtml += '    <div style="display:flex;gap:6px;">';
-        aHtml += '      <button class="btn-xs" onclick="adjustLiveAttendance(\'' + rec.course_code + '\', 1, 1)" title="Mark another attended class" style="padding:3px 8px;font-size:11px;background:rgba(5,150,105,0.12);color:var(--ok);border:1px solid rgba(5,150,105,0.25);cursor:pointer;">+ Present</button>';
-        aHtml += '      <button class="btn-xs" onclick="adjustLiveAttendance(\'' + rec.course_code + '\', 0, 1)" title="Mark missed class" style="padding:3px 8px;font-size:11px;background:rgba(220,38,38,0.12);color:var(--err);border:1px solid rgba(220,38,38,0.25);cursor:pointer;">+ Missed</button>';
+        aHtml += '      <button class="btn-xs" onclick="adjustLiveAttendance(\'' + rec.course_code + '\', 1, 1)" title="Mark another attended class" style="padding:3px 8px;font-size:12px;background:rgba(5,150,105,0.12);color:var(--ok);border:1px solid rgba(5,150,105,0.25);cursor:pointer;">+ Present</button>';
+        aHtml += '      <button class="btn-xs" onclick="adjustLiveAttendance(\'' + rec.course_code + '\', 0, 1)" title="Mark missed class" style="padding:3px 8px;font-size:12px;background:rgba(220,38,38,0.12);color:var(--err);border:1px solid rgba(220,38,38,0.25);cursor:pointer;">+ Missed</button>';
         aHtml += '    </div>';
         aHtml += '  </div>';
         aHtml += '</div>';
@@ -4385,7 +4398,7 @@ async function openFacultyGradeModal(studentId, studentName, section) {
             });
 
             rows += '<tr>' +
-              '<td><strong>' + (c.course_code || '') + '</strong><br><span style="font-size:10.5px;color:var(--muted);">' + (c.course_title || '') + '</span></td>' +
+              '<td><strong>' + (c.course_code || '') + '</strong><br><span style="font-size:12px;color:var(--muted);">' + (c.course_title || '') + '</span></td>' +
               '<td>S' + (c.semester_no || '1') + '</td>' +
               '<td>' + (c.credit_hours || 3.0) + '</td>' +
               '<td><span class="sbdg ' + (currGrade === 'F' ? 'danger' : 'ok') + '">' + (currGrade || 'N/A') + '</span></td>' +
