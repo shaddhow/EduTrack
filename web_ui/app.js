@@ -413,7 +413,7 @@ function initLoginChart() {
         if (ptS4) {
           ctx.save();
           ctx.setLineDash([3, 3]);
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+          ctx.strokeStyle = 'rgba(79, 124, 255, 0.45)';
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(ptS4.x, ptS4.y);
@@ -431,7 +431,7 @@ function initLoginChart() {
           var bX1 = ptS4.x - bWidth1 / 2;
           var bY1 = ptS4.y - bHeight1 - 6;
 
-          drawPill(ctx, bX1, bY1, bWidth1, bHeight1, 5, '#060d1a', '#38bdf8');
+          drawPill(ctx, bX1, bY1, bWidth1, bHeight1, 5, '#16191F', '#4F7CFF');
           ctx.fillStyle = '#ffffff';
           ctx.fillText(text1, bX1 + 7, bY1 + 13.5);
           ctx.restore();
@@ -449,7 +449,7 @@ function initLoginChart() {
           var bX2 = ptS6.x - bWidth2 - 4;
           var bY2 = ptS6.y - bHeight2 + 4;
 
-          drawPill(ctx, bX2, bY2, bWidth2, bHeight2, 5, '#060d1a', '#10b981');
+          drawPill(ctx, bX2, bY2, bWidth2, bHeight2, 5, '#16191F', '#10b981');
           ctx.fillStyle = '#10b981';
           ctx.fillText(text2, bX2 + 7, bY2 + 13.5);
           ctx.restore();
@@ -468,11 +468,11 @@ function initLoginChart() {
         {
           label: 'Predictive GPA Curve',
           data: [2.35, 2.55, 2.78, 3.52, 3.72, 3.88],
-          borderColor: '#38bdf8',
-          backgroundColor: 'rgba(56, 189, 248, 0.08)',
+          borderColor: '#4F7CFF',
+          backgroundColor: 'rgba(79, 124, 255, 0.08)',
           borderWidth: 2.2,
-          pointBackgroundColor: '#060d1a',
-          pointBorderColor: '#38bdf8',
+          pointBackgroundColor: '#16191F',
+          pointBorderColor: '#4F7CFF',
           pointBorderWidth: 2,
           pointRadius: 4.5,
           pointHoverRadius: 6,
@@ -487,10 +487,10 @@ function initLoginChart() {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: 'rgba(6, 13, 26, 0.95)',
+          backgroundColor: 'rgba(22, 25, 31, 0.96)',
           titleColor: '#f0f4ff',
-          bodyColor: '#38bdf8',
-          borderColor: 'rgba(56, 189, 248, 0.3)',
+          bodyColor: '#4F7CFF',
+          borderColor: 'rgba(79, 124, 255, 0.3)',
           borderWidth: 1,
           padding: 8,
           displayColors: false
@@ -531,7 +531,7 @@ function initCharts() {
 
   initLoginChart();
 
-  var defaults = { color: 'rgba(255,255,255,0.7)', font: { family: "'Segoe UI', system-ui, sans-serif", size: 11 } };
+  var defaults = { color: 'rgba(255,255,255,0.7)', font: { family: "'Inter', 'Segoe UI', system-ui, sans-serif", size: 11 } };
   Chart.defaults.color = defaults.color;
   Chart.defaults.font = defaults.font;
   var gridOpts = { color: 'rgba(255,255,255,0.04)', drawBorder: false };
@@ -544,10 +544,10 @@ function initCharts() {
         labels: (activeStudentData && activeStudentData.trend_labels) || ['S1', 'S2', 'S3'],
         datasets: [{
           data: (activeStudentData && activeStudentData.trend_gpas) || [3.25, 3.08, 3.38],
-          borderColor: '#00d4a8',
-          backgroundColor: 'rgba(0,212,168,0.1)',
+          borderColor: '#22C55E',
+          backgroundColor: 'rgba(34,197,94,0.1)',
           borderWidth: 2,
-          pointBackgroundColor: '#00d4a8',
+          pointBackgroundColor: '#22C55E',
           pointRadius: 5,
           tension: 0.4,
           fill: true
@@ -571,10 +571,10 @@ function initCharts() {
           {
             label: 'GPA Trajectory',
             data: [2.4, 2.6, 2.9, 3.52, 3.72, 3.88],
-            borderColor: '#00d4a8',
-            backgroundColor: 'rgba(0,212,168,0.1)',
+            borderColor: '#22C55E',
+            backgroundColor: 'rgba(34,197,94,0.1)',
             borderWidth: 2.5,
-            pointBackgroundColor: '#00d4a8',
+            pointBackgroundColor: '#22C55E',
             pointRadius: 5,
             tension: 0.4,
             fill: true
@@ -606,7 +606,7 @@ function initCharts() {
         labels: (activeStudentData && activeStudentData.trend_labels) || ['S1', 'S2', 'S3'],
         datasets: [{
           data: (activeStudentData && activeStudentData.trend_gpas) || [3.25, 3.08, 3.38],
-          backgroundColor: ['rgba(0,212,168,0.5)', 'rgba(0,212,168,0.6)', 'rgba(0,212,168,0.8)'],
+          backgroundColor: ['rgba(34,197,94,0.5)', 'rgba(34,197,94,0.6)', 'rgba(34,197,94,0.8)'],
           borderRadius: 6,
           borderSkipped: false
         }]
@@ -627,7 +627,7 @@ function initCharts() {
         labels: ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'D', 'F'],
         datasets: [{
           data: (activeStudentData && Object.values(activeStudentData.grade_distribution)) || [2, 3, 4, 5, 3, 1, 0, 0, 0, 0],
-          backgroundColor: ['#00d4a8', '#0ea5e9', '#7c3aed', '#f59e0b', '#10b981', '#ef4444', '#a855f7', '#6366f1', '#ec4899', '#64748b'],
+          backgroundColor: ['#22C55E', '#2F5BFF', '#7c3aed', '#f59e0b', '#10b981', '#ef4444', '#a855f7', '#6366f1', '#ec4899', '#64748b'],
           borderWidth: 0
         }]
       },

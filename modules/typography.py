@@ -10,11 +10,11 @@ DEFAULT_ACCENT_THEME = "Default Blue"
 
 ACCENT_THEMES = {
     "Default Blue": {
-        "primary": "#2563EB",
-        "primary_hover": "#1D4ED8",
-        "accent": "#38BDF8",
-        "card": "#0C1729",
-        "card_alt": "#101F37",
+        "primary": "#4F7CFF",
+        "primary_hover": "#3B66EB",
+        "accent": "#6E93FF",
+        "card": "#16191F",
+        "card_alt": "#1D2129",
     },
     "Emerald": {
         "primary": "#10B981",
