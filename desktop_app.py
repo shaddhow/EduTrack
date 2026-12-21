@@ -96,12 +96,30 @@ def get_optimal_window_size(default_w: int = 1320, default_h: int = 840) -> tupl
 
 
 def build_app_html(web_ui_dir: Path) -> str:
-    """Bundle HTML, CSS, offline Chart.js, and app controller into a unified document."""
+    """Bundle HTML, CSS (with embedded offline fonts), Chart.js, and app controller."""
+    import base64
+
     index_path = web_ui_dir / "index.html"
     if not index_path.exists():
         raise FileNotFoundError(f"Missing UI entry template at {index_path}")
 
     html_content = index_path.read_text(encoding="utf-8")
+
+    styles_path = web_ui_dir / "styles.css"
+    if styles_path.exists():
+        styles_css = styles_path.read_text(encoding="utf-8")
+        fonts_dir = web_ui_dir / "assets" / "fonts"
+        if fonts_dir.exists():
+            for font_file in fonts_dir.glob("*.woff2"):
+                b64 = base64.b64encode(font_file.read_bytes()).decode("ascii")
+                styles_css = styles_css.replace(
+                    f"assets/fonts/{font_file.name}",
+                    f"data:font/woff2;base64,{b64}",
+                )
+        html_content = html_content.replace(
+            '<link rel="stylesheet" href="styles.css">',
+            f"<style>{styles_css}</style>",
+        )
 
     chart_path = web_ui_dir / "assets" / "chart.umd.min.js"
     if chart_path.exists():
@@ -149,7 +167,7 @@ def main() -> None:
         width=initial_w,
         height=initial_h,
         min_size=(900, 560),
-        background_color="#060d1a",
+        background_color="#0F1115",
         text_select=True,
     )
     api.set_window(window)
