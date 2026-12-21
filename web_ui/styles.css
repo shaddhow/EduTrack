@@ -2487,3 +2487,117 @@ body:not(.dark-mode) .gsc:hover, body:not(.dark-mode) .q-tool-card:hover {
   border-radius: 8px !important;
   box-shadow: var(--shadow-hover) !important;
 }
+
+
+/* ── Editorial Bugfixes: Brand Icons, Hero Tags/Strip, Sidebar User Pill ── */
+.sb-ico, .lh-ico, .sp-icon {
+  color: #FFFFFF !important;
+}
+.sb-ico svg, .lh-ico svg, .sp-icon svg {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+.w-hero::after {
+  display: none !important;
+  animation: none !important;
+}
+.w-hero .w-tags, .w-hero .w-tag, .w-hero .w-dept {
+  color: var(--muted) !important;
+}
+.w-hero .w-av {
+  background: var(--sky) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+.w-strip {
+  background: var(--bg-page) !important;
+  border-top: var(--border-card) !important;
+}
+.w-strip .wsi-l {
+  color: var(--muted) !important;
+}
+.w-strip .wsi-v {
+  color: var(--ink) !important;
+}
+.u-pill {
+  overflow: hidden;
+}
+.u-pill > div:last-child {
+  min-width: 0;
+  flex: 1;
+}
+.u-nm {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.u-rl {
+  font-size: 11px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ── Section Polish: Hero Tags, Flat Banners, AI FAB, Scroll Padding ── */
+.content {
+  padding: 20px 24px 84px !important;
+}
+.w-hero .wtg {
+  background: var(--bg-page) !important;
+  color: var(--ink2) !important;
+  border: var(--border-card) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+.w-hero .w-mt {
+  color: var(--muted) !important;
+}
+.tj-h, .tj-top, .f-bnr {
+  background: var(--bg-card) !important;
+  border: var(--border-card) !important;
+  border-left: 3px solid var(--sky) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--shadow-card) !important;
+  color: var(--ink) !important;
+}
+.tj-h::before, .tj-h::after, .f-bnr::before, .f-bnr::after {
+  display: none !important;
+}
+.tj-ht, .fbh {
+  color: var(--ink) !important;
+}
+.tj-hs, .fbsec, .fbs {
+  color: var(--muted) !important;
+}
+.res-box {
+  background: var(--bg-page) !important;
+  border: var(--border-card) !important;
+  border-left: 3px solid var(--sky) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+}
+.res-gpa {
+  color: var(--sky) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+.res-lbl {
+  color: var(--muted) !important;
+}
+.ai-bubble-btn {
+  background: var(--sky) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+  border: none !important;
+}
+.ai-bubble-btn svg {
+  stroke: #FFFFFF !important;
+  fill: none !important;
+}
+.ai-bubble-pill {
+  background: var(--bg-card) !important;
+  border: var(--border-card) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--shadow-hover) !important;
+}

@@ -14,7 +14,7 @@
   <div class="sp-ring"></div><div class="sp-ring"></div><div class="sp-ring"></div>
   <div class="sp-blob"></div><div class="sp-blob"></div>
   <div class="sp-body">
-    <div class="sp-icon">E</div>
+    <div class="sp-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9"/><path d="M4 12h6"/><path d="M4 18h9"/><path d="M15 11l3-3 3 3"/><path d="M18 8v10"/></svg></div>
     <div class="sp-name">EduTrack</div>
     <div class="sp-tag">Academic Intelligence Platform</div>
     <div class="sp-track">
@@ -32,7 +32,7 @@
 
   <div class="lh">
     <div class="lh-badge"><div class="lh-badge-dot"></div>BUBT · Department of Computer Science &amp; Engineering</div>
-    <div class="lh-word"><div class="lh-ico">E</div><div class="lh-nm">EduTrack</div></div>
+    <div class="lh-word"><div class="lh-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9"/><path d="M4 12h6"/><path d="M4 18h9"/><path d="M15 11l3-3 3 3"/><path d="M18 8v10"/></svg></div><div class="lh-nm">EduTrack</div></div>
     <h1 class="lh-h1">Your next chapter,<br><em>by the numbers.</em></h1>
     <p class="lh-p">AI-driven GPA forecasting, semester trajectory modeling, and degree velocity intelligence — purpose-built for BUBT CSE.</p>
     <div class="lh-stats">
@@ -62,7 +62,7 @@
     </div>
     <div class="fl"><label id="id-lbl">Student ID</label><input class="fi" id="l-id" value="20255103311"></div>
     <div class="fl"><label>Password</label><div class="pw-wr"><input class="fi" id="l-pw" type="password" value="••••••••••••"><button class="pw-ey" onclick="togglePw()" id="pw-ey-btn" title="Toggle password visibility"><svg id="pw-ey-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;display:block;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
-    <div class="fg"><a href="#" onclick="alert('For demo access, please use the Student Demo or Faculty Demo buttons below.'); return false;">Forgot password?</a></div>
+    <div class="fg"><a href="#" onclick="showToast('Use Student Demo or Faculty Demo below for quick access.', 'info'); return false;">Forgot password?</a></div>
     <button class="btn-sign" onclick="doLogin()"><span>Sign in to Workspace</span><span>→</span></button>
     <div class="div-or"><span>or quick demo access</span></div>
     <div class="demo-g">
@@ -76,13 +76,13 @@
 <!-- APP PAGE -->
 <div id="app-page" class="page">
   <div class="sidebar">
-    <div class="sb-brand"><div class="sb-ico">E</div><div><div class="sb-nm">EduTrack</div><div class="sb-st">ACADEMIC INTELLIGENCE</div></div></div>
+    <div class="sb-brand"><div class="sb-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9"/><path d="M4 12h6"/><path d="M4 18h9"/><path d="M15 11l3-3 3 3"/><path d="M18 8v10"/></svg></div><div><div class="sb-nm">EduTrack</div><div class="sb-st">ACADEMIC INTELLIGENCE</div></div></div>
     <div id="snav">
       <div class="sb-sec">Student Workspace</div>
       <div class="nav-i active" onclick="go('dashboard')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Dashboard</span></div>
       <div class="nav-i" onclick="go('trajectory')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg><span>Trajectory Planner</span></div>
       <div class="nav-i" onclick="go('cgpa')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16" y2="18"></line><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"></path></svg><span>CGPA Calculator</span></div>
-      <div class="nav-i" onclick="go('advisor')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path><rect x="4" y="8" width="16" height="12" rx="2"></rect><circle cx="9" cy="14" r="1.5"></circle><circle cx="15" cy="14" r="1.5"></circle></svg><span>AI Advisor</span></div>
+      <div class="nav-i" onclick="go('advisor')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"></path><circle cx="19" cy="5" r="1"></circle></svg><span>AI Advisor</span></div>
       <div class="nav-i" onclick="go('analytics')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg><span>Analytics</span></div>
       <div class="nav-i" onclick="go('attendance')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><span>Attendance &amp; Schedule</span></div>
       <div class="nav-i" onclick="go('settings')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>Settings</span></div>
@@ -343,7 +343,7 @@
             <div class="gc">
               <div class="gc-h"><div class="gc-t">AI Insights</div><div class="gc-s">Your next step</div></div>
               <div class="ins-box"><div class="ins-st">On Track</div><div class="ins-t">Keep your semester pace steady</div><div class="ins-s">No low-grade courses flagged in your record.</div></div>
-              <button class="btn-ai" onclick="go('advisor')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2.5px;margin-right:6px;display:inline-block;"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path><rect x="4" y="8" width="16" height="12" rx="2"></rect><circle cx="9" cy="14" r="1.5"></circle><circle cx="15" cy="14" r="1.5"></circle></svg>Consult AI Academic Advisor →</button>
+              <button class="btn-ai" onclick="go('advisor')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2.5px;margin-right:6px;display:inline-block;"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"></path><circle cx="19" cy="5" r="1"></circle></svg>Consult AI Academic Advisor →</button>
             </div>
           </div>
         </div>
@@ -545,7 +545,7 @@
               <div style="margin-bottom:10px;"><div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Current CGPA</div><div style="font-size:1.6rem;font-weight:900;color:var(--sky);" id="proj-curr-cgpa">3.22</div></div>
               <div style="margin-bottom:10px;"><div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Credits Completed</div><input class="inp-s2" id="proj-cr-done" value="24" type="number" onchange="runProjection()"></div>
               <div style="margin-bottom:10px;"><div style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Total Program Credits</div><input class="inp-s2" id="proj-cr-tot" value="142" type="number" onchange="runProjection()"></div>
-              <div class="res-box"><div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:4px;">Projected Final CGPA</div><div class="res-gpa" id="proj-final-val" style="font-size:1.9rem;">3.22</div></div>
+              <div class="res-box"><div class="res-lbl" style="font-size:12px;margin-bottom:4px;">Projected Final CGPA</div><div class="res-gpa" id="proj-final-val" style="font-size:1.9rem;">3.22</div></div>
             </div>
             <div class="gc">
               <div class="gc-h"><div class="gc-t">Grade Scale · BUBT Official</div></div>
@@ -582,7 +582,7 @@
       <div class="section" id="sec-advisor">
         <div class="ai-bnr">
           <div class="ai-av">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path><rect x="4" y="8" width="16" height="12" rx="2"></rect><circle cx="9" cy="14" r="1.5"></circle><circle cx="15" cy="14" r="1.5"></circle></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"></path><circle cx="19" cy="5" r="1"></circle></svg>
           </div>
           <div class="ai-bnr-info">
             <div class="ai-nm">
@@ -772,8 +772,9 @@
     <span>EduTrack AI</span>
   </div>
   <div class="ai-bubble-btn" onclick="toggleAiDrawer()" title="Open EduTrack AI">
-    <svg viewBox="0 0 24 24">
-      <path d="M12 2a1 1 0 0 1 1 1v1.07A8.001 8.001 0 0 1 20 12a1 1 0 0 1-2 0 6 6 0 0 0-5-5.917V7a1 1 0 0 1-2 0v-.917A6 6 0 0 0 6 12a1 1 0 0 1-2 0 8.001 8.001 0 0 1 7-7.93V3a1 1 0 0 1 1-1zm0 8a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-7 8a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1zm3 3a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"/>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"></path>
+      <circle cx="19" cy="5" r="1"></circle>
     </svg>
   </div>
 </div>
@@ -783,7 +784,7 @@
   <div class="ai-drawer-header">
     <div class="ai-drawer-title-group">
       <div class="ai-drawer-avatar">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path><rect x="4" y="8" width="16" height="12" rx="2"></rect><circle cx="9" cy="14" r="1.5"></circle><circle cx="15" cy="14" r="1.5"></circle></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"></path><circle cx="19" cy="5" r="1"></circle></svg>
       </div>
       <div>
         <div class="ai-drawer-name">EduTrack AI</div>
@@ -901,7 +902,7 @@
   <div class="modal-card">
     <div class="modal-header">
       <div style="display:flex;align-items:center;gap:10px;">
-        <div class="sb-ico" style="width:34px;height:34px;font-size:15px;background:linear-gradient(135deg,var(--deepest),var(--sky));">?</div>
+        <div class="sb-ico" style="width:34px;height:34px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.7"></path><circle cx="12" cy="17.5" r=".6" fill="currentColor"></circle></svg></div>
         <div>
           <div style="font-size:15px;font-weight:800;color:var(--ink);">EduTrack Workspace Guide &amp; Reference</div>
           <div style="font-size:12px;color:var(--muted);">BUBT Department of CSE · Academic Intelligence Platform</div>
@@ -955,7 +956,7 @@
   <div class="modal-card" style="max-width:720px;width:95%;">
     <div class="modal-header">
       <div style="display:flex;align-items:center;gap:10px;">
-        <div class="sb-ico" style="width:34px;height:34px;font-size:14px;background:linear-gradient(135deg,var(--deepest),var(--sky));">GR</div>
+        <div class="sb-ico" style="width:34px;height:34px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="M9 12l2 2 4-4"></path></svg></div>
         <div>
           <div style="font-size:15px;font-weight:800;color:var(--ink);" id="fgm-student-title">Manage Student Grades</div>
           <div style="font-size:12px;color:var(--muted);" id="fgm-student-sub">Student ID: 20255103311 · Section: 06</div>
@@ -1872,7 +1873,7 @@ function copyAiBubble(btn) {
       btn.style.color = '';
     }, 1800);
   }).catch(function() {
-    alert('Copied to clipboard:\n' + text);
+    showToast('Copied response to clipboard.', 'success');
   });
 }
 
@@ -2473,11 +2474,11 @@ async function saveFacultyGrade(studentId, courseCode, semesterNo) {
           if (fData) populateFacultyDashboard(fData);
         }
       } else {
-        alert('Failed to update grade: ' + (res ? res.error : 'Unknown error'));
+        showToast('Failed to update grade: ' + (res ? res.error : 'Unknown error'), 'error');
       }
     } catch(err) {
       console.error('Save grade error:', err);
-      alert('Error updating grade: ' + err);
+      showToast('Error updating grade: ' + err, 'error');
     }
   }
 }
