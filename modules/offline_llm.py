@@ -8,13 +8,26 @@ Directly drives standalone llama-cli binary with local GGUF models:
 
 from __future__ import annotations
 
+import atexit
+import json
 import os
 import re
+import socket
 import subprocess
 import sys
+import threading
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any, Mapping, Sequence
+
+
+def _find_free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
+
 
 class EmbeddedOfflineLLM:
     """Self-contained on-device generative LLM runner for EduTrack."""
@@ -26,8 +39,14 @@ class EmbeddedOfflineLLM:
         self.bin_dir = self.root_dir / "bin"
         self.models_dir = self.root_dir / "models"
         self.cli_exe = self.bin_dir / "llama-cli.exe"
+        self.server_exe = self.bin_dir / "llama-server.exe"
         self.qwen_model = self.models_dir / "qwen2.5-3b-instruct-q4_k_m.gguf"
         self.llama_model = self.models_dir / "llama-3.2-1b-instruct-q4_k_m.gguf"
+        self._server_proc: subprocess.Popen[bytes] | None = None
+        self._server_port: int | None = None
+        self._server_lock = threading.Lock()
+        self._warmup_started = False
+        atexit.register(self.shutdown)
 
     @classmethod
     def get_instance(cls) -> EmbeddedOfflineLLM:
@@ -36,11 +55,126 @@ class EmbeddedOfflineLLM:
         return cls._instance
 
     def is_available(self) -> bool:
-        """Check if both the runner binary and GGUF model exist and are ready."""
-        if not self.cli_exe.exists():
+        """Check if a runner binary (server or cli) and GGUF model exist and are ready."""
+        if not self.server_exe.exists() and not self.cli_exe.exists():
             return False
         model = self.get_model_path()
         return model is not None and model.exists() and os.path.getsize(model) > 50 * 1024 * 1024
+
+    def shutdown(self) -> None:
+        """Terminate the background llama-server process if running."""
+        proc = self._server_proc
+        if proc is not None and proc.poll() is None:
+            try:
+                proc.terminate()
+                proc.wait(timeout=2)
+            except Exception:
+                try:
+                    proc.kill()
+                except Exception:
+                    pass
+        self._server_proc = None
+        self._server_port = None
+
+    def warmup(self) -> None:
+        """Pre-load the GGUF model in a background llama-server thread."""
+        if self._warmup_started or not self.server_exe.exists() or not self.get_model_path():
+            return
+        self._warmup_started = True
+        threading.Thread(target=self._ensure_server, daemon=True).start()
+
+    def _ensure_server(self) -> int | None:
+        """Start persistent llama-server.exe if not already running; return port."""
+        model_path = self.get_model_path()
+        if not model_path or not self.server_exe.exists():
+            return None
+
+        with self._server_lock:
+            if self._server_proc is not None and self._server_proc.poll() is None and self._server_port:
+                return self._server_port
+
+            port = _find_free_port()
+            threads = min(10, max(4, (os.cpu_count() or 8) - 2))
+            cmd = [
+                str(self.server_exe),
+                "-m", str(model_path),
+                "--host", "127.0.0.1",
+                "--port", str(port),
+                "-c", "2048",
+                "-t", str(threads),
+                "-fa", "on",
+                "--no-webui",
+                "--cache-prompt",
+            ]
+            env = os.environ.copy()
+            env["PATH"] = str(self.bin_dir) + os.pathsep + env.get("PATH", "")
+            try:
+                proc = subprocess.Popen(
+                    cmd,
+                    cwd=str(self.bin_dir),
+                    env=env,
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0,
+                )
+            except Exception:
+                return None
+
+            deadline = time.time() + 25.0
+            health_url = f"http://127.0.0.1:{port}/health"
+            while time.time() < deadline:
+                if proc.poll() is not None:
+                    return None
+                try:
+                    with urllib.request.urlopen(health_url, timeout=1.0) as resp:
+                        if resp.status == 200:
+                            self._server_proc = proc
+                            self._server_port = port
+                            return port
+                except Exception:
+                    time.sleep(0.25)
+
+            try:
+                proc.terminate()
+            except Exception:
+                pass
+            return None
+
+    def _generate_via_server(
+        self,
+        prompt: str,
+        system_instruction: str,
+        max_tokens: int,
+        temperature: float,
+    ) -> str | None:
+        port = self._ensure_server()
+        if not port:
+            return None
+        messages = []
+        if system_instruction:
+            messages.append({"role": "system", "content": system_instruction})
+        messages.append({"role": "user", "content": prompt})
+
+        payload = json.dumps({
+            "messages": messages,
+            "max_tokens": max_tokens,
+            "temperature": temperature,
+            "repeat_penalty": 1.2,
+            "stream": False,
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/v1/chat/completions",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=35) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                content = data["choices"][0]["message"]["content"]
+                return self._clean_output(content)
+        except Exception:
+            return None
 
     def get_model_path(self) -> Path | None:
         """Prefers high-IQ multilingual Qwen 2.5 3B; gracefully falls back to Llama 3.2 1B."""
@@ -53,15 +187,34 @@ class EmbeddedOfflineLLM:
             return ggufs[0]
         return None
 
+    @staticmethod
+    def _clean_output(parsed: str) -> str | None:
+        for token in ("<|eot_id|>", "<|end_of_text|>", "<|start_header_id|>", "<|begin_of_text|>", "<|im_end|>"):
+            parsed = parsed.replace(token, "")
+        clean_text = parsed.strip()
+        if len(clean_text) <= 5:
+            return None
+        raw_lines = [line.strip() for line in clean_text.splitlines() if line.strip()]
+        if len(raw_lines) >= 4:
+            unique_lines = set(raw_lines)
+            if len(unique_lines) / len(raw_lines) < 0.55:
+                return None
+        return clean_text
+
     def generate(
         self,
         prompt: str,
         system_instruction: str = "",
-        max_tokens: int = 350,
+        max_tokens: int = 240,
         temperature: float = 0.7,
         threads: int = 8
     ) -> str | None:
-        """Runs the standalone llama-cli binary with multithreaded AVX2 inference."""
+        """Run on-device inference via persistent llama-server (fast), falling back to llama-cli."""
+        if self.server_exe.exists():
+            server_out = self._generate_via_server(prompt, system_instruction, max_tokens, temperature)
+            if server_out:
+                return server_out
+
         model_path = self.get_model_path()
         if not model_path or not self.cli_exe.exists():
             return None
@@ -136,21 +289,7 @@ class EmbeddedOfflineLLM:
                 ]
                 parsed = "\n".join(filtered).strip()
 
-            for token in ("<|eot_id|>", "<|end_of_text|>", "<|start_header_id|>", "<|begin_of_text|>"):
-                parsed = parsed.replace(token, "")
-
-            clean_text = parsed.strip()
-            if len(clean_text) <= 5:
-                return None
-
-            # Filter out degenerative token repetition loops (e.g. repeated numbers or identical phrases)
-            raw_lines = [line.strip() for line in clean_text.splitlines() if line.strip()]
-            if len(raw_lines) >= 4:
-                unique_lines = set(raw_lines)
-                if len(unique_lines) / len(raw_lines) < 0.55:
-                    return None
-
-            return clean_text
+            return self._clean_output(parsed)
 
         except Exception:
             return None
