@@ -16,11 +16,15 @@ def build_student_academic_profile(
     target_cgpa: float,
     program_credits: float,
 ) -> dict[str, Any]:
-    """Load the student's latest academic, attendance, and schedule records."""
+    """Load the student's latest academic, marks, attendance, and schedule records."""
+    from collections import defaultdict
     from modules.crud import AcademicCRUD
+    from modules.predictor import TrajectoryEngine
 
+    profile_row = AcademicCRUD.get_student_profile(student_id) or {}
     courses = AcademicCRUD.get_student_enrollments(student_id)
     attendance = AcademicCRUD.get_attendance(student_id)
+    course_marks = AcademicCRUD.get_course_marks(student_id)
     course_codes = {str(course["course_code"]) for course in courses}
     schedules = [
         routine
@@ -34,14 +38,44 @@ def build_student_academic_profile(
         if (grade_point := grade_point_for_enrollment(course)) is not None
         and grade_point < 2.5
     ]
+
+    semester_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for course in courses:
+        sem = str(course.get("semester_no") or "1")
+        semester_groups[sem].append(course)
+    semester_trend = {}
+    for sem in sorted(semester_groups.keys(), key=lambda s: int(s) if s.isdigit() else 99):
+        s_gpa, _ = calculate_weighted_cgpa(semester_groups[sem])
+        if s_gpa is not None:
+            semester_trend[f"S{sem}"] = round(s_gpa, 2)
+
+    remaining_credits = max(0.0, float(program_credits) - float(graded_credits or 0.0))
+    required_gpa = None
+    if remaining_credits > 0 and cgpa is not None:
+        try:
+            required_gpa = round(
+                TrajectoryEngine(cgpa, graded_credits, target_cgpa, remaining_credits).calculate_required_gpa(),
+                2,
+            )
+        except Exception:
+            required_gpa = None
+
     return {
         "student_name": student_name,
         "student_id": student_id,
+        "department": profile_row.get("department") or "B.Sc. in CSE",
+        "intake": profile_row.get("intake") or "",
+        "section": profile_row.get("section") or "",
+        "current_semester": profile_row.get("current_semester") or "",
         "current_cgpa": cgpa,
         "graded_credits": graded_credits,
+        "remaining_credits": remaining_credits,
         "target_cgpa": target_cgpa,
+        "required_gpa_for_target": required_gpa,
         "program_credits": program_credits,
+        "semester_trend": semester_trend,
         "courses": courses,
+        "course_marks": course_marks,
         "weak_courses": weak_courses,
         "attendance": attendance,
         "schedules": schedules,
@@ -73,34 +107,34 @@ class AIAdvisorEngine:
         profile.setdefault("graded_credits", completed_credits)
         profile.setdefault("weak_courses", list(weak_courses or []))
 
-        # 0. Quick casual greetings & core trajectory calculations (instant 0ms response)
+        # 0. Instant greeting & core CGPA improvement fast-path
         q_trim = user_query.strip().lower()
-        if any(w in q_trim for w in (
-            "kmn aso", "kmn acho", "kemon aso", "kemon acho", "kmn", "ki obostha", "ki khobor",
-            "valo aso", "bhalo aso", "hi", "hello", "hey", "salam", "assalamu", "how are you",
-            "golpo", "adda", "kotha bol", "mon kharap", "mon bhalo na", "bhalo lagena", "valo lagena",
-            "improve my cgpa", "raise my cgpa", "target cgpa", "reach my target"
-        )):
+        pure_greetings = (
+            "kmn aso", "kmn acho", "kemon aso", "kemon acho", "ki obostha", "ki khobor",
+            "valo aso", "bhalo aso", "hi", "hello", "hey", "salam", "assalamu alaikum",
+            "how are you", "mon kharap", "mon bhalo na",
+        )
+        if (
+            (len(q_trim.split()) <= 4 and any(g in q_trim for g in pure_greetings))
+            or "improve my cgpa" in q_trim
+            or "raise my cgpa" in q_trim
+        ):
             return self._local_advice(profile, user_query, language=language)
 
-        # 1. Try In-App Embedded Generative LLM (Llama 3.2 1B in models/ folder - 100% Offline)
+        # 1. Try In-App Embedded Generative LLM (Qwen 2.5 3B in models/ folder - 100% Offline)
         try:
             from modules.offline_llm import EmbeddedOfflineLLM
             embedded = EmbeddedOfflineLLM.get_instance()
             if embedded.is_available():
-                system_instr = (
-                    f"You are EduTrack AI, an autonomous academic intelligence advisor for B.Sc. in CSE at BUBT (Bangladesh University of Business and Technology). "
-                    f"Student Name: {student_name}, Current CGPA: {current_cgpa}, Completed Credits: {completed_credits}/142. "
-                    "Be friendly, helpful, and precise. Answer any coding question, programming logic, theory, math, or study advice fluently in English, Bengali, or Banglish as requested."
-                )
+                system_instr = self._build_offline_system_prompt(profile, conversation, language=language)
                 gen_text = embedded.generate(
                     prompt=user_query,
                     system_instruction=system_instr,
-                    max_tokens=350,
-                    threads=8
+                    max_tokens=240,
+                    temperature=0.45,
+                    threads=10
                 )
                 if gen_text and len(gen_text.strip()) > 8:
-                    # Sanity check: ensure the model did not emit a degenerate repeating loop
                     lines = [l.strip() for l in gen_text.splitlines() if l.strip()]
                     if len(lines) >= 4 and len(set(lines)) / len(lines) < 0.6:
                         pass
@@ -116,6 +150,115 @@ class AIAdvisorEngine:
 
         # 3. Fallback to Deep Academic Inference Engine (offline rule-based reasoning)
         return self._local_advice(profile, user_query, language=language)
+
+    @staticmethod
+    def _build_offline_system_prompt(
+        profile: Mapping[str, Any],
+        conversation: Sequence[Mapping[str, str]] | None = None,
+        language: str = "en",
+    ) -> str:
+        """Build compact, complete SQLite student context for on-device Qwen 2.5 3B."""
+        name = profile.get("student_name") or "Student"
+        sid = profile.get("student_id") or "N/A"
+        dept = profile.get("department") or "B.Sc. in CSE"
+        intake = profile.get("intake") or "N/A"
+        sec = profile.get("section") or "N/A"
+        cur_sem = profile.get("current_semester") or "N/A"
+        cgpa = profile.get("current_cgpa")
+        cgpa_s = f"{cgpa:.2f}" if isinstance(cgpa, (int, float)) else "N/A"
+        done_cr = profile.get("graded_credits") or 0
+        prog_cr = profile.get("program_credits") or 142
+        rem_cr = profile.get("remaining_credits")
+        rem_s = f"{rem_cr:.1f}" if isinstance(rem_cr, (int, float)) else "N/A"
+        tgt = profile.get("target_cgpa") or 3.85
+        req_gpa = profile.get("required_gpa_for_target")
+        req_s = f"{req_gpa:.2f}" if isinstance(req_gpa, (int, float)) else "N/A"
+
+        courses = list(profile.get("courses") or [])
+        sorted_courses = sorted(
+            courses,
+            key=lambda c: (
+                99.0 if grade_point_for_enrollment(c) is None else float(grade_point_for_enrollment(c)),
+                str(c.get("course_code") or ""),
+            ),
+        )
+        course_lines = []
+        for c in sorted_courses:
+            code = c.get("course_code") or "?"
+            title = c.get("course_title") or ""
+            sem = c.get("semester_no") or "?"
+            cr = c.get("credits") or 0
+            grade = c.get("letter_grade") or c.get("grade") or "In Progress"
+            gp = grade_point_for_enrollment(c)
+            gp_s = f"{gp:.2f}" if gp is not None else "N/A"
+            course_lines.append(f"- {code} ({title}) | Sem S{sem} | {cr} cr | Grade: {grade} ({gp_s})")
+
+        marks_list = list(profile.get("course_marks") or [])
+        marks_lines = []
+        for m in marks_list:
+            code = m.get("course_code") or "?"
+            mid = m.get("mid_marks")
+            cont = m.get("continuous_marks")
+            fin = m.get("final_marks")
+            marks_lines.append(f"- {code}: Mid={mid}/30, Cont={cont}/30, Final={fin}/40")
+
+        att_list = list(profile.get("attendance") or [])
+        att_lines = []
+        for a in att_list:
+            code = a.get("course_code") or "?"
+            att_n = int(a.get("attended_classes") or 0)
+            tot_n = int(a.get("total_classes") or 0)
+            pct = (att_n / tot_n * 100.0) if tot_n > 0 else 100.0
+            status = "Cleared" if pct >= 75.0 else "Shortage (<75%)"
+            att_lines.append(f"- {code}: {att_n}/{tot_n} ({pct:.1f}%, {status})")
+
+        sched_list = list(profile.get("schedules") or [])
+        sched_lines = [
+            f"- {s.get('day_of_week', '')} {s.get('time_slot', '')}: {s.get('course_code', '')} ({s.get('room_no', 'TBA')})"
+            for s in sched_list
+        ]
+
+        trend = profile.get("semester_trend") or {}
+        trend_s = ", ".join(f"{k}: {v}" for k, v in trend.items()) if trend else "N/A"
+
+        hist_lines = []
+        for turn in list(conversation or [])[-4:]:
+            r = "Student" if turn.get("role") == "user" else "EduTrack AI"
+            txt = str(turn.get("text") or "").replace("\n", " ")[:180]
+            if txt:
+                hist_lines.append(f"{r}: {txt}")
+
+        lang_rule = (
+            "Reply in the same language the student uses (English, Banglish, or Bengali)."
+            if language == "en"
+            else "Reply in natural Bengali (বাংলা) or Banglish as appropriate."
+        )
+
+        parts = [
+            "You are EduTrack AI, the official offline academic advisor for BUBT (Bangladesh University of Business and Technology).",
+            "You HAVE direct access to the student's live SQLite academic records below. NEVER say you lack access to their records or BUBT data. Answer strictly from these records without inventing grades or numbers.",
+            lang_rule,
+            "",
+            f"[STUDENT PROFILE] Name: {name} | ID: {sid} | Dept: {dept} | Intake: {intake} | Sec: {sec} | Sem: {cur_sem}",
+            f"[CGPA & TARGET] Current CGPA: {cgpa_s} | Credits: {done_cr}/{prog_cr} (Remaining: {rem_s}) | Target CGPA: {tgt} | Required Avg GPA on remaining credits: {req_s}",
+            f"[SEMESTER TREND] {trend_s}",
+            "",
+            "[COURSES & GRADES (sorted lowest grade first)]",
+            "\n".join(course_lines) if course_lines else "- No courses recorded yet.",
+        ]
+        if marks_lines:
+            parts.extend(["", "[100-MARKS BREAKDOWN]", "\n".join(marks_lines)])
+        if att_lines:
+            parts.extend(["", "[ATTENDANCE & 75% EXAM CLEARANCE]", "\n".join(att_lines)])
+        if sched_lines:
+            parts.extend(["", "[WEEKLY ROUTINE]", "\n".join(sched_lines)])
+        parts.extend([
+            "",
+            "[BUBT RULES] Grading: A+=4.00(80+), A=3.75(75-79), A-=3.50(70-74), B+=3.25(65-69), B=3.00(60-64), B-=2.75(55-59), C+=2.50(50-54), C=2.25(45-49), D=2.00(40-44), F=0.00(<40); I/W excluded from CGPA; Retake keeps highest grade; Merit Waiver >=3.80; Exam Clearance >=75% attendance.",
+        ])
+        if hist_lines:
+            parts.extend(["", "[RECENT CHAT]", "\n".join(hist_lines)])
+        return "\n".join(parts)
 
     @classmethod
     def _try_query_ollama(

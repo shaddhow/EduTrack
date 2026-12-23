@@ -2487,3 +2487,186 @@ body:not(.dark-mode) .gsc:hover, body:not(.dark-mode) .q-tool-card:hover {
   border-radius: 8px !important;
   box-shadow: var(--shadow-hover) !important;
 }
+
+
+/* ── Editorial Bugfixes: Brand Icons, Hero Tags/Strip, Sidebar User Pill ── */
+.sb-ico, .lh-ico, .sp-icon {
+  color: #FFFFFF !important;
+}
+.sb-ico svg, .lh-ico svg, .sp-icon svg {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+.w-hero::after {
+  display: none !important;
+  animation: none !important;
+}
+.w-hero .w-tags, .w-hero .w-tag, .w-hero .w-dept {
+  color: var(--muted) !important;
+}
+.w-hero .w-av {
+  background: var(--sky) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+.w-strip {
+  background: var(--bg-page) !important;
+  border-top: var(--border-card) !important;
+}
+.w-strip .wsi-l {
+  color: var(--muted) !important;
+}
+.w-strip .wsi-v {
+  color: var(--ink) !important;
+}
+.u-pill {
+  overflow: hidden;
+}
+.u-pill > div:last-child {
+  min-width: 0;
+  flex: 1;
+}
+.u-nm {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.u-rl {
+  font-size: 11px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ── Section Polish: Hero Tags, Flat Banners, AI FAB, Scroll Padding ── */
+.content {
+  padding: 20px 24px 84px !important;
+}
+.w-hero .wtg {
+  background: var(--bg-page) !important;
+  color: var(--ink2) !important;
+  border: var(--border-card) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+.w-hero .w-mt {
+  color: var(--muted) !important;
+}
+.tj-h, .tj-top, .f-bnr {
+  background: var(--bg-card) !important;
+  border: var(--border-card) !important;
+  border-left: 3px solid var(--sky) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--shadow-card) !important;
+  color: var(--ink) !important;
+}
+.tj-h::before, .tj-h::after, .f-bnr::before, .f-bnr::after {
+  display: none !important;
+}
+.tj-ht, .fbh {
+  color: var(--ink) !important;
+}
+.tj-hs, .fbsec, .fbs {
+  color: var(--muted) !important;
+}
+.res-box {
+  background: var(--bg-page) !important;
+  border: var(--border-card) !important;
+  border-left: 3px solid var(--sky) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+}
+.res-gpa {
+  color: var(--sky) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+.res-lbl {
+  color: var(--muted) !important;
+}
+.ai-bubble-btn {
+  background: var(--sky) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+  border: none !important;
+}
+.ai-bubble-btn svg {
+  stroke: #FFFFFF !important;
+  fill: none !important;
+}
+.ai-bubble-pill {
+  background: var(--bg-card) !important;
+  border: var(--border-card) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--shadow-hover) !important;
+}
+
+
+/* ── Unified Floating EduTrack AI Dock ── */
+.ai-bubble-container {
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: 900;
+  cursor: pointer;
+}
+.ai-dock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid #2D3444;
+  box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.55), 0 4px 12px -2px rgba(79, 124, 255, 0.22);
+  transition: transform .18s cubic-bezier(.2, 0, 0, 1), border-color .18s ease, box-shadow .18s ease;
+}
+body:not(.dark-mode) .ai-dock {
+  background: #FFFFFF;
+  border: 1px solid #DCD7CE;
+  box-shadow: 0 12px 28px -6px rgba(20, 23, 31, 0.16), 0 4px 10px -2px rgba(47, 91, 255, 0.14);
+}
+.ai-bubble-container:hover .ai-dock {
+  transform: translateY(-3px);
+  border-color: var(--sky);
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.62), 0 6px 16px -2px rgba(79, 124, 255, 0.30);
+}
+body:not(.dark-mode) .ai-bubble-container:hover .ai-dock {
+  box-shadow: 0 16px 32px -6px rgba(20, 23, 31, 0.20), 0 6px 14px -2px rgba(47, 91, 255, 0.20);
+}
+.ai-dock-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--sky);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ai-dock-txt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+}
+.ai-dock-name {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.ai-dock-sub {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.ai-dock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ok);
+  margin-left: 2px;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+}

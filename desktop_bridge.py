@@ -30,6 +30,12 @@ class DesktopBridgeAPI:
         self._window = window
         self._current_user: dict[str, Any] | None = None
         self._advisor_engine: AIAdvisorEngine | None = None
+        self._chat_history: dict[str, list[dict[str, str]]] = {}
+        try:
+            from modules.offline_llm import EmbeddedOfflineLLM
+            EmbeddedOfflineLLM.get_instance().warmup()
+        except Exception:
+            pass
 
     def set_window(self, window: Any) -> None:
         self._window = window
@@ -345,16 +351,23 @@ class DesktopBridgeAPI:
             settings = AcademicCRUD.get_user_settings(sid)
             self._advisor_engine = AIAdvisorEngine(api_key=settings.get("gemini_api_key", ""))
 
+        history = self._chat_history.setdefault(sid, [])
         try:
-            return self._advisor_engine.get_academic_advice(
+            reply = self._advisor_engine.get_academic_advice(
                 student_name=student_name,
                 current_cgpa=academic_context.get("current_cgpa"),
                 completed_credits=academic_context.get("graded_credits", 24.0),
                 weak_courses=academic_context.get("weak_courses", []),
                 user_query=prompt,
                 academic_profile=academic_context,
+                conversation=history,
                 language=language,
             )
+            history.append({"role": "user", "text": prompt})
+            history.append({"role": "assistant", "text": reply})
+            if len(history) > 12:
+                del history[:-12]
+            return reply
         except Exception as exc:
             return (
                 f"I've analyzed your academic records: Currently at {academic_context.get('current_cgpa', 3.22)} CGPA "
