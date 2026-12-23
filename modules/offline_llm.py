@@ -29,13 +29,26 @@ def _find_free_port() -> int:
         return int(s.getsockname()[1])
 
 
+def _resolve_root_dir() -> Path:
+    """Locate the directory containing bin/ and models/ in both dev and frozen EXE modes."""
+    candidates: list[Path] = []
+    if getattr(sys, "frozen", False):
+        exe_dir = Path(sys.executable).resolve().parent
+        candidates.extend([exe_dir, exe_dir.parent, exe_dir.parent.parent])
+    candidates.append(Path(__file__).resolve().parent.parent)
+    for cand in candidates:
+        if (cand / "bin").exists() and (cand / "models").exists():
+            return cand
+    return candidates[0]
+
+
 class EmbeddedOfflineLLM:
     """Self-contained on-device generative LLM runner for EduTrack."""
 
     _instance: EmbeddedOfflineLLM | None = None
 
     def __init__(self) -> None:
-        self.root_dir = Path(__file__).resolve().parent.parent
+        self.root_dir = _resolve_root_dir()
         self.bin_dir = self.root_dir / "bin"
         self.models_dir = self.root_dir / "models"
         self.cli_exe = self.bin_dir / "llama-cli.exe"
